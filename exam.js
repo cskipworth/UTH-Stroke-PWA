@@ -482,10 +482,6 @@ const REQUIRED_EXAM_QUESTIONS = [
     { id: '9', title: '9. Best language', exam: 'SPA-NIHSS' },
     { id: '10', title: '10. Dysarthria', exam: 'SPA-NIHSS' },
     { id: '11', title: '11. Extinction and Inattention', exam: 'SPA-NIHSS' },
-    // SPA-Post-NIHSS.html questions
-    { id: '12', title: '12. Cough', exam: 'SPA-Post-NIHSS' },
-    { id: '13', title: '13. Dysphagia', exam: 'SPA-Post-NIHSS' },
-    { id: '14', title: '14. Gait/Trunk Ataxia and Limb Ataxia', exam: 'SPA-Post-NIHSS' }
 ];
 
 /**
