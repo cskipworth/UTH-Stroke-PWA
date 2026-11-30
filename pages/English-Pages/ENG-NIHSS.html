@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+
+    <title>UTH Neuro Translation Tool</title>
+    <link rel="stylesheet" href="../../home.css">
+    <link rel="manifest" href="../../manifest.json" />
+    <link rel="icon" href="../../icons/icon.svg" />
+    
+  </head>
+
+  <body>
+    <div class="title-prompt sticky">
+      <h1><a href="../ENG-landing.html"><img class="small-badge" src="../../icons/go-back-arrow.svg" alt="go back arrow" /></a>
+        English - NIHSS</h1>
+    </div>
+
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="#English-NIHSS-Intro-1">Introduction 1</a></li>
+          <li><a href="#English-NIHSS-Intro-2">Introduction 2</a></li>
+          <li><a href="#English-NIHSS-Intro-3">Introduction 3</a></li>
+          <li><a href="#English-NIHSS-1a">1a: Consciousness</a></li>
+          <li><a href="#English-NIHSS-1b">1b: Consciousness</a></li>
+          <li><a href="#English-NIHSS-1c">1c: Visual Fields</a></li>
+          <li><a href="#English-NIHSS-2">2: Best gaze</a></li>
+          <li><a href="#English-NIHSS-3">3: Visual</a></li>
+          <li><a href="#English-NIHSS-4">4: Facial Palsy</a></li>
+          <li><a href="#English-NIHSS-5a">5a: Motor: left arm</a></li>
+          <li><a href="#English-NIHSS-5b">5b: Motor: right arm</a></li>
+          <li><a href="#English-NIHSS-6a">6a: Motor: left leg</a></li>
+          <li><a href="#English-NIHSS-6b">6b: Motor: right leg</a></li>
+          <li><a href="#English-NIHSS-7">7: Limb ataxia</a></li>
+          <li><a href="#English-NIHSS-8">8: Sensory</a></li>
+          <li><a href="#English-NIHSS-9">9: Best language</a></li>
+          <li><a href="#English-NIHSS-10">10: Dysarthria</a></li>
+          <li><a href="#English-NIHSS-11">11: Extinction and Inattention</a></li>
+          <li><a href="#English-NIHSS-end" class="sidebar-link-neutral">Jump to End</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="slides-container" id="examSlides">
+      <!-- Slide 1 -->
+      <div class="slide" data-question-id="I1">
+        <div class="title-prompt-exam">
+          <h1>Introduction</h1>
+        </div>
+        <div class="title-prompt-exam" id="English-NIHSS-Intro-1">
+          <h2>Introduction 1</h2>
+        </div>
+        <p>Below are English prompts to provide to your patient.</p>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-Intro-I1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Hello, my name is ___ . What is your name?</p>
+        </div>
+      </div>
+      <div class="slide" data-question-id="I2" id="English-NIHSS-Intro-2">
+        <div class="title-prompt-exam">
+          <h2>Introduction 2</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-Intro-I2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: We are worried that you might have a stroke. We are here to examine you.</p>
+        </div>
+      </div>
+      <div class="slide" data-question-id="I3" id="English-NIHSS-Intro-3">
+        <div class="title-prompt-exam">
+          <h2>Introduction 3</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-Intro-I3.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: I will be playing English recordings from my phone. Please answer the questions or follow the instructions.</p>
+        </div>
+      </div>
+      <div class="slide" data-question-id="1a" id="English-NIHSS-1a">
+        <div class="title-prompt-exam">
+          <h1>NIHSS Questions</h1>
+        </div>
+        <div class="title-prompt-exam">
+          <h2>1a. Level of consciousness.</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-1a.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Hello! Hello! Can you hear me?</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Alert; keenly responsive.</button>
+            <button class="option-btn" data-points="1">1. Not alert; but arousable by minor stimulation to obey, answer, or respond.</button>
+            <button class="option-btn" data-points="2">2. Not alert; requires repeated stimulation to attend.</button>
+            <button class="option-btn" data-points="2">2. Not alert; obtunded and requires strong or painful stimulation to make movements (not stereotyped).</button>
+            <button class="option-btn" data-points="3">3. Responds only with reflex motor or autonomic effects, or totally unresponsive, flaccid, and areflexic.</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-question-id="1b" id="English-NIHSS-1b">
+        <div class="title-prompt-exam">
+          <h2>1b. Level of consciousness questions.</h2>
+        </div>
+        <div>
+          <p>E: What month is it? How old are you?</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Answers both questions correctly.</button>
+            <button class="option-btn" data-points="1">1. Answers one question correctly.</button>
+            <button class="option-btn" data-points="2">2. Answers neither question correctly.</button>
+            <button class="option-btn" data-points="1">1. Intubation, orotracheal trauma, severe dysarthria, or language barrier (preventing speech).</button>
+            <button class="option-btn" data-points="2">2. Aphasic or stuporous patients (can’t comprehend questions).</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-question-id="1c" id="English-NIHSS-1c"> 
+        <div class="title-prompt-exam">
+          <h2>1c. Level of consciousness questions.</h2>
+        </div>
+        <div>
+          <div>
+            <!-- <audio controls>
+              <source src="../../audio/ENG/NIHSS/English-NIHSS-1c.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio> -->
+            <p>E: Close your eyes tightly. Now open your eyes. Make a fist with your hand. Now open your hand.</p>
+            <div class="options">
+              <button class="option-btn" data-points="0">0. Performs both tasks correctly.</button>
+              <button class="option-btn" data-points="1">1. Performs one task correctly.</button>
+              <button class="option-btn" data-points="2">2. Performs neither task correctly.</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-question-id="2" id="English-NIHSS-2"> 
+        <div class="title-prompt-exam">
+          <h2>2. Best gaze.</h2>
+          <input type="checkbox" id="popover-2" class="popover-toggle" />
+          <label for="popover-2" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-2" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-2-title">
+              <label for="popover-2" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-2-title">2. Best gaze.</h2>
+              <p>Only horizontal eye movements will be tested. 
+                Voluntary or reflexive (oculocephalic) eye movements will be scored, but caloric testing is not done. 
+                If the patient has a conjugate deviation of the eyes that can be overcome by voluntary or reflexive activity, the score will be 1. 
+                If a patient has an isolated peripheral nerve paresis (CN III, IV, or VI), score a 1. 
+                Gaze is testable in all aphasic patients. 
+                Patients with ocular trauma, bandages, preexisting blindness, or other disorder of visual acuity or fields should be tested with reflexive movements, and a choice made by the investigator. 
+                Establishing eye contact and then moving More the patient from side to side will occasionally clarify the presence of a partial gaze palsy.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-2.mp3" title="NIHSS 2" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio> -->
+        <p>E: Follow my finger with your eyes. Keep your head still.</p>
+        <!-- <audio controls>
+          <source src="../../audio/ENG/NIHSS/English-NIHSS-2-repeat.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio> -->
+        <p>E: Keep your head still.</p>
+        <div class="options">
+          <button class="option-btn" data-points="0">0. Normal.</button>
+          <button class="option-btn" data-points="1">1. Partial gaze palsy; can be overcome.</button>
+          <button class="option-btn" data-points="1">1. Partial gaze palsy; corrects with oculocephalic reflex.</button>
+          <button class="option-btn" data-points="2">2. Forced deviation, or total gaze paresis is not overcome by the oculocephalic maneuver.</button>
+        </div>
+      </div>
+      <div class="slide" data-question-id="3" id="English-NIHSS-3"> 
+        <div class="title-prompt-exam">
+          <h2>3. Visual.</h2>
+          <input type="checkbox" id="popover-3" class="popover-toggle" />
+          <label for="popover-3" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-3" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-3-title">
+              <label for="popover-3" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-3-title">3. Visual.</h2>
+              <p>Visual fields (upper and lower quadrants) are tested by confrontation, using finger counting or visual threat, as appropriate. 
+                Patients may be encouraged, but if they look at the side of the moving fingers appropriately, this can be scored as normal. 
+                If there is unilateral blindness or enucleation, visual fields in the remaining eye are scored. 
+                Score 1 only if a clear-cut asymmetry, including quadrantanopia, is found. 
+                If patient is blind from any cause, score 3. 
+                Double simultaneous stimulation is performed at this point. 
+                If there is extinction, patient receives a 1, and the results are used to respond to item 11.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-3-and-11-visual-option2.mp3" title="NIHSS 3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio> -->
+        <p>E: Look at my nose. Point to the side I am wiggling. Which side? Which side? Which side?</p>
+        <!-- <audio controls>
+          <source src="../../audio/ENG/NIHSS/English-NIHSS-3-and-11-visual-option3.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio> -->
+        <p>E: Look at my nose. Am I wiggling my fingers on the right, left, or both sides? Which side? Which side?</p>
+        <!-- <audio controls>
+          <source src="../../audio/ENG/NIHSS/English-NIHSS-3-repeat.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio> -->
+        <p>E: Keep looking at my nose.</p>
+        <div class="options">
+          <button class="option-btn" data-points="0">0. No visual loss.</button>
+          <button class="option-btn" data-points="1">1. Partial hemianopia.</button>
+          <button class="option-btn" data-points="1">2. Complete hemianopia.</button>
+          <button class="option-btn" data-points="2">3. Bilateral hemianopia (blind including cortical blindness).</button>
+          <button class="option-btn" data-points="3">3. Bilateral blindness.</button>
+        </div>
+      </div>
+      <div class="slide" data-question-id="4" id="English-NIHSS-4"> 
+        <div class="title-prompt-exam">
+          <h2>4. Facial palsy.</h2>
+          <input type="checkbox" id="popover-4" class="popover-toggle" />
+          <label for="popover-4" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-4" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-4-title">
+              <label for="popover-4" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-4-title">4. Facial palsy.</h2>
+              <p>Ask — or use pantomime to encourage — the patient to show teeth or raise eyebrows and close eyes. 
+                Score symmetry of grimace in response to noxious stimuli in the poorly responsive or non-comprehending patient. 
+                If facial trauma/ bandages, orotracheal tube, tape, or other physical barriers obscure the face, these should be removed to the extent possible.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-4.mp3" title="NIHSS 4" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Show me your teeth. Raise your eyebrows. Close your eyes. Now open your eyes.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Normal symmetrical movements.</button>
+            <button class="option-btn" data-points="1">1. Minor paralysis (flattened nasolabial fold, asymmetry on smiling).</button>
+            <button class="option-btn" data-points="2">2. Partial paralysis (total or near-total paralysis of lower face).</button>
+            <button class="option-btn" data-points="3">3. Complete paralysis of one or both sides (absence of facial movement in the upper and lower face).</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="5a" id="English-NIHSS-5a"> 
+        <div class="title-prompt-exam">
+          <h2>5a. Motor: left arm</h2>
+          <input type="checkbox" id="popover-5" class="popover-toggle" />
+          <label for="popover-5" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-5" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-5-title">
+              <label for="popover-5" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-5-title">5a. Motor: left arm</h2>
+              <p>The limb is placed in the appropriate position: extend the arms (palms down) 90 degrees (if sitting) or 45 degrees (if supine). 
+                Drift is scored if the arm falls before 10 seconds. 
+                The aphasic patient is encouraged using urgency in the voice and pantomime, but not noxious stimulation. 
+                Each limb is tested in turn, beginning with the non-paretic arm. 
+                Only in the case of amputation or joint fusion at the shoulder, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5a.mp3" title="NIHSS 5a" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your left arm and keep it straight. Hold it up for 10 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5a-alternative.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your arms and keep them straight. Hold them up for 10 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5z-repeat.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Keep it up! Up! Up!</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No drift; limb holds 90 (or 45) degrees for full 10 seconds.</button>
+            <button class="option-btn" data-points="1">1. Drift; limb holds 90 (or 45) degrees, but drifts down before full 10 seconds; does not hit bed or other support.</button>
+            <button class="option-btn" data-points="2">2. Some effort against gravity; limb cannot get to or maintain (if cued) 90 (or 45) degrees, drifts down to bed, but has some effort against gravity.</button>
+            <button class="option-btn" data-points="3">3. No effort against gravity; limb falls.</button>
+            <button class="option-btn" data-points="4">4. No movement.</button>
+            <button class="option-btn" data-points="UN" data-un-question="5a">UN. Amputation or joint fusion, explain:</button>
+            <textarea class="un-explanation-input" data-un-question="5a" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="5a" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="5b" id="English-NIHSS-5b"> 
+        <div class="title-prompt-exam">
+          <h2>5b. Motor: right arm</h2>
+          <input type="checkbox" id="popover-5b" class="popover-toggle" />
+          <label for="popover-5b" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-5b" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-5b-title">
+              <label for="popover-5b" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-5b-title">5b. Motor: right arm</h2>
+              <p>The limb is placed in the appropriate position: extend the arms (palms down) 90 degrees (if sitting) or 45 degrees (if supine). 
+                Drift is scored if the arm falls before 10 seconds. 
+                The aphasic patient is encouraged using urgency in the voice and pantomime, but not noxious stimulation. 
+                Each limb is tested in turn, beginning with the non-paretic arm. 
+                Only in the case of amputation or joint fusion at the shoulder, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5b.mp3" title="NIHSS 5b" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your right arm and keep it straight. Hold it up for 10 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5z-alternative.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your arms and keep them straight. Hold them up for 10 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-5z-repeat.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Keep it up! Up! Up!</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No drift; limb holds 90 (or 45) degrees for full 10 seconds.</button>
+            <button class="option-btn" data-points="1">1. Drift; limb holds 90 (or 45) degrees, but drifts down before full 10 seconds; does not hit bed or other support.</button>
+            <button class="option-btn" data-points="2">2. Some effort against gravity; limb cannot get to or maintain (if cued) 90 (or 45) degrees, drifts down to bed, but has some effort against gravity.</button>
+            <button class="option-btn" data-points="3">3. No effort against gravity; limb falls.</button>
+            <button class="option-btn" data-points="4">4. No movement.</button>
+            <button class="option-btn" data-points="UN" data-un-question="5b">UN. Amputation or joint fusion, explain:</button>
+            <textarea class="un-explanation-input" data-un-question="5b" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="5b" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="6a" id="English-NIHSS-6a"> 
+        <div class="title-prompt-exam">
+          <h2>6a. Motor: left leg</h2>
+          <input type="checkbox" id="popover-6a" class="popover-toggle" />
+          <label for="popover-6a" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-6a" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-6a-title">
+              <label for="popover-6a" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-6a-title">6a. Motor: left leg</h2>
+              <p>The limb is placed in the appropriate position: hold the leg at 30 degrees (always tested supine). 
+                Drift is scored if the leg falls before 5 seconds. 
+                The aphasic patient is encouraged using urgency in the voice and pantomime but not noxious stimulation. 
+                Each limb is tested in turn, beginning with the non-paretic leg. 
+                Only in the case of amputation or joint fusion at the hip, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-6a.mp3" title="NIHSS 6a" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your left leg and keep it straight. Hold it up for 5 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-6z-repeat.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Keep it up! Up! Up!</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No drift; leg holds 30-degree position for full 5 seconds.</button>
+            <button class="option-btn" data-points="1">1. Drift; leg falls by the end of the 5-second period but does not hit the bed.</button>
+            <button class="option-btn" data-points="2">2. Some effort against gravity; leg falls to bed by 5 seconds but has some effort against gravity.</button>
+            <button class="option-btn" data-points="3">3. No effort against gravity; leg falls to bed immediately.</button>
+            <button class="option-btn" data-points="4">4. No movement.</button>
+            <button class="option-btn" data-points="UN" data-un-question="6a">UN. Amputation or joint fusion, explain:</button>
+            <textarea class="un-explanation-input" data-un-question="6a" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="6a" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="6b" id="English-NIHSS-6b"> 
+        <div class="title-prompt-exam">
+          <h2>6b. Motor: right leg</h2>
+          <input type="checkbox" id="popover-6b" class="popover-toggle" />
+          <label for="popover-6b" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-6b" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-6b-title">
+              <label for="popover-6b" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-6b-title">6b. Motor: right leg</h2>
+              <p>The limb is placed in the appropriate position: hold the leg at 30 degrees (always tested supine). 
+                Drift is scored if the leg falls before 5 seconds. 
+                The aphasic patient is encouraged using urgency in the voice and pantomime but not noxious stimulation. 
+                Each limb is tested in turn, beginning with the non-paretic leg. 
+                Only in the case of amputation or joint fusion at the hip, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-6b.mp3" title="NIHSS 6b" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Raise your right leg and keep it straight. Hold it up for 5 seconds.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-6z-repeat.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Keep it up! Up! Up!</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No drift; leg holds 30-degree position for full 5 seconds.</button>
+            <button class="option-btn" data-points="1">1. Drift; leg falls by the end of the 5-second period but does not hit the bed.</button>
+            <button class="option-btn" data-points="2">2. Some effort against gravity; leg falls to bed by 5 seconds but has some effort against gravity.</button>
+            <button class="option-btn" data-points="3">3. No effort against gravity; leg falls to bed immediately.</button>
+            <button class="option-btn" data-points="4">4. No movement.</button>
+            <button class="option-btn" data-points="UN" data-un-question="6b">UN. Amputation or joint fusion, explain:</button>
+            <textarea class="un-explanation-input" data-un-question="6b" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="6b" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="7" id="English-NIHSS-7"> 
+        <div class="title-prompt-exam">
+          <h2>7. Limb ataxia</h2>
+          <input type="checkbox" id="popover-7" class="popover-toggle" />
+          <label for="popover-7" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-7" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-7-title">
+              <label for="popover-7" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-7-title">7. Limb ataxia</h2>
+              <p>This item is aimed at finding evidence of a unilateral cerebellar lesion. Test with eyes open. 
+                In case of visual defect, ensure testing is done in intact visual field. 
+                The finger-nose-finger and heel-shin tests are performed on both sides, and ataxia is scored only if present out of proportion to weakness. 
+                Ataxia is absent in the patient who cannot understand or is paralyzed. 
+                Only in the case of amputation or joint fusion, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice. 
+                In case of blindness, test by having the patient touch nose from extended arm position.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-7a.mp3" title="NIHSS 7a" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your left hand to touch your nose. Touch my finger. Touch your nose. Touch my finger.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-7b.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your right hand to touch your nose. Touch my finger. Touch your nose. Touch my finger.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-7c.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your left heel to touch your right knee. Slide your foot down. Slide it up. Slide it down.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-7d.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your right heel to touch your left knee. Slide your foot down. Slide it up. Slide it down.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Absent.</button>
+            <button class="option-btn" data-points="1">1. Present in one limb.</button>
+            <button class="option-btn" data-points="2">2. Present in two limbs.</button>
+            <button class="option-btn" data-points="UN" data-un-question="7">UN. Amputation or joint fusion, explain.</button>
+            <textarea class="un-explanation-input" data-un-question="7" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="7" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="8" id="English-NIHSS-8">
+        <div class="title-prompt-exam">
+          <h2>8. Sensory</h2>
+          <input type="checkbox" id="popover-8" class="popover-toggle" />
+          <label for="popover-8" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-8" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-8-title">
+              <label for="popover-8" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-8-title">8. Sensory</h2>
+              <p>Sensation or grimace to pinprick when tested, or withdrawal from noxious stimulus in the obtunded or aphasic patient. 
+                Only sensory loss attributed to stroke is scored as abnormal and the examiner should test as many body areas (arms [not hands], legs, trunk, face) as needed to accurately check for hemisensory loss. 
+                A score of 2, "severe or total sensory loss," should only be given when a severe or total loss of sensation can be clearly demonstrated. 
+                Stuporous and aphasic patients will, therefore, probably score 1 or 0. 
+                The patient with brainstem stroke who has bilateral loss of sensation is scored 2. 
+                If the patient does not respond and is quadriplegic, score 2. 
+                Patients in a coma (item 1a=3) are automatically given a 2 on this item.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-and-11-tactile-option1.mp3" title="NIHSS 8" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Close your eyes. Keep them closed. Point to the side I am touching. Which side? Which side? Which side?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-and-11-tactile-option2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Close your eyes. Keep them closed. Am I touching the right, left, or both sides? Which side? Which side?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-specific1-touch.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you feel this touch? Do you feel this touch? Does it feel the same on both sides? Is it stronger on the right or left?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-specific2-pinprick1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you feel this pinprick? Do you feel this pinprick? Does it feel the same on both sides? Is it stronger on the right or left?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-specific3-pinprick2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Does it feel painful?</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Normal; no sensory loss.</button>
+            <button class="option-btn" data-points="1">1. Mild-to-moderate sensory loss; patient feels pinprick is less sharp or is dull on the affected side; or there is a loss of superficial pain with pinprick, but patient is aware of being touched.</button>
+            <button class="option-btn" data-points="2">2. Severe or total sensory loss; patient is not aware of being touched in the face, arm, and leg.</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="9" id="English-NIHSS-9"> 
+        <div class="title-prompt-exam">
+          <h2>9. Best language</h2>
+          <input type="checkbox" id="popover-9" class="popover-toggle" />
+          <label for="popover-9" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-9" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-9-title">
+              <label for="popover-9" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-9-title">9. Best language</h2>
+              <p>A great deal of information about comprehension will be obtained during the preceding sections of the examination. 
+                For this scale item, the patient is asked to describe what is happening in the attached picture, to name items on the naming sheet, and to read from the list of sentences. 
+                Comprehension is judged from responses here, as well as to all of the commands in the preceding general neurological exam. 
+                If visual loss interferes with the tests, ask the patient to identify objects placed in the hand, repeat, and produce speech. 
+                The intubated patient should be asked to write. 
+                The patient in a coma (item 1a=3) will automatically score 3 on this item. 
+                The examiner must choose a score for the patient with stupor or limited cooperation, but a score of 3 should be used only if the patient is mute and follows no one-step commands.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="buttons-exam">
+          <div>
+            <a href="../NIHSS-Cards/NIHSS-Card-English-Scene.html">Scene</a>
+            <a href="../NIHSS-Cards/NIHSS-Card-English-Objects.html">Objects</a>
+            <a href="../NIHSS-Cards/NIHSS-Card-English-Phrases.html">Phrases</a>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9a.mp3" title="NIHSS 9a" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Describe what you see in this picture.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E. Name the items in this picture.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: What is this? What is this? What is this? What is this? What is this?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option3.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Point to the bucket. Point to the bicycle. Point to the cloud. Point to the traffic light. Point to the leaf. Point to the mouse. Point to the bridge.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option4.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Point to the glove. Point to the key. Point to the cactus. Point to the feather. Point to the chair. Point to the hammock.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-9c.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Read these sentences.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No aphasia; normal.</button>
+            <button class="option-btn" data-points="1">1. Mild-to-moderate aphasia; some obvious loss of fluency or facility of comprehension, without significant limitation on ideas expressed or form of expression. Reduction of speech and/or comprehension, however, makes conversation difficult or impossible. For example, in conversation about provided materials, examiner can identify picture or naming card content from patient’s response.</button>
+            <button class="option-btn" data-points="2">2. Severe aphasia; all communication is through fragmentary expression; great need for inference, questioning, and guessing by the listener. Range of information that can be exchanged is limited; listener carries burden of communication. Examiner cannot identify materials provided from patient response.</button>
+            <button class="option-btn" data-points="3">3. Mute, global aphasia; no usable speech or auditory comprehension.</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="10" id="English-NIHSS-10"> 
+        <div class="title-prompt-exam">
+          <h2>10. Dysarthria</h2>
+          <input type="checkbox" id="popover-10" class="popover-toggle" />
+          <label for="popover-10" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-10" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-10-title">
+              <label for="popover-10" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-10-title">10. Dysarthria</h2>
+              <p>If patient is thought to be normal, an adequate sample of speech must be obtained by asking patient to read or repeat words from the attached list. 
+                If the patient has severe aphasia, the clarity of articulation of spontaneous speech can be rated. 
+                Only if the patient is intubated or has other physical barriers to producing speech, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice. 
+                Do not tell the patient why he or she is being tested.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="buttons-exam">
+          <div>
+            <a href="../NIHSS-Cards/NIHSS-Card-English-Words.html">Words</a>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-10-option1.mp3" title="NIHSS 10" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Read these words.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-10-option2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Say, "mama". Say, "tic tac toe". Say, "half and half". Say, "thank you". Say, "tree". Say, "soccer player".</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-10-to-family-friend.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E (to family/friend): Does their speech sound normal to you?</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Normal.</button>
+            <button class="option-btn" data-points="1">1. Mild-to-moderate dysarthria; patient slurs at least some words and, at worst, can be understood with some difficulty.</button>
+            <button class="option-btn" data-points="2">2. Severe dysarthria; patient's speech is so slurred as to be unintelligible in the absence of or out of proportion to any dysphasia, or is mute/anarthric.</button>
+            <button class="option-btn" data-points="UN" data-un-question="10">UN. Intubated or other physical barrier, explain:</button>
+            <textarea class="un-explanation-input" data-un-question="10" placeholder="Explain why this is untestable" style="display: none;"></textarea>
+            <button class="un-done-btn" data-un-question="10" style="display: none;">Done</button>
+          </div>
+      </div>
+      <div class="slide" data-question-id="11" id="English-NIHSS-11"> 
+        <div class="title-prompt-exam">
+          <h2>11. Extinction and Inattention</h2>
+          <input type="checkbox" id="popover-11" class="popover-toggle" />
+          <label for="popover-11" class="popover-btn">
+            <img src="../../icons/question-in-circle.svg" alt="More icon">
+          </label>
+          <div class="popover">
+            <label for="popover-11" class="popover-backdrop" aria-hidden></label>
+            <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-11-title">
+              <label for="popover-11" class="popover-close" aria-hidden>✕</label>
+              <h2 id="popover-11-title">11. Extinction and Inattention</h2>
+              <p>Sufficient information to identify neglect may be obtained during the prior testing. 
+                If the patient has a severe visual loss preventing visual double simultaneous stimulation, and the cutaneous stimuli are normal, the score is normal. 
+                If the patient has aphasia but does appear to attend to both sides, the score is normal.
+                The presence of visual spatial neglect or anosagnosia may also be taken as evidence of abnormality. 
+                Since the abnormality is scored only if present, the item is never untestable.
+              </p>
+            </div>
+          </div>
+        </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-3-and-11-visual-option1.mp3" title="NIHSS 11 Visual" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Look at my nose. How many fingers do you see? How many? How many? How many?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-3-and-11-visual-option2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Look at my nose. Point to the side I am wiggling. Which side? Which side? Which side?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-3-and-11-visual-option3.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Look at my nose. Am I wiggling my fingers on the right, left, or both sides? Which side? Which side?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-and-11-tactile-option1.mp3" title="NIHSS 11 Tactile" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Close your eyes. Keep them closed. Point to the side I am touching. Which side? Which side? Which side?</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/NIHSS/English-NIHSS-8-and-11-tactile-option2.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Close your eyes. Keep them closed. Am I touching the right, left, or both sides? Which side? Which side?</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No abnormality.</button>
+            <button class="option-btn" data-points="1">1. Visual, tactile, auditory, spatial, or personal inattention, or extinction to bilateral simultaneous stimulation in one of the sensory modalities.</button>
+            <button class="option-btn" data-points="2">2. Profound hemi-inattention or extinction to more than one modality; does not recognize own hand or orients to only one side of space.</button>
+          </div>
+      </div>
+
+      <div class="missing-entries-container" id="English-NIHSS-end">
+      </div>
+      <div class="exam-complete-container">
+        <button class="complete-exam-btn" onclick="completeExam('ENG-NIHSS', '../score-results.html')">Finalize Exam Details</button>
+        <div class="button-notice-message" style="display: none;">Answer all questions before continuing.</div>
+      </div>
+      <div class="slide" data-question-id="results">
+        <h2>Quiz Results</h2>
+        <p>Your total score is: <span class="total-score"></span></p>
+      </div>
+    
+
+      <script type="module" src="../../exam.js"></script>
+
+      <script>
+        // Initialize the missing entries display when the page loads
+        function initMissingEntries() {
+          if (typeof updateMissingEntriesDisplay === 'function') {
+            updateMissingEntriesDisplay();
+            return true;
+          }
+          return false;
+        }
+        
+        // Try to initialize on DOMContentLoaded
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            // Try immediately, then with a delay if needed
+            if (!initMissingEntries()) {
+              setTimeout(initMissingEntries, 100);
+            }
+          });
+        } else {
+          // Page is already loaded, initialize immediately
+          if (!initMissingEntries()) {
+            setTimeout(initMissingEntries, 100);
+          }
+        }
+      </script>
+
+      <div class="exam-nav-links">
+        <a href="ENG-Post-NIHSS.html" class="next-exam">English Post-NIHSS ></a>
+        <a href="ENG-SQ.html" class="next-exam">English Stroke Questionnaire ></a>
+        <a href="ENG-MRS.html" class="next-exam">English Modified Rankin Scale ></a>
+        <a href="ENG-Common-Responses.html" class="next-exam">English Common Responses ></a>
+        <a href="ENG-NEURO.html" class="next-exam">English Neurological Exam ></a>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <a class="active" href="../../index.html">
+        <img src="../../icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
+        <p>Start An Exam</p>
+      </a>
+      <a href="../nihss-cards.html">
+        <img src="../../icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="../Saved-Scores.html">
+        <img src="../../icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="../more-info.html">
+        <img src="../../icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
+        <p>More</p>
+      </a>
+    </div>
+    <script src="../../src/audio-manager.js"></script>
+    <script type="module" src="../../src/main.js"></script>
+  </body>
+</html>

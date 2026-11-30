@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+
+    <title>UTH Neuro Translation Tool</title>
+    <link rel="stylesheet" href="../../home.css">
+    <link rel="manifest" href="../../manifest.json" />
+    <link rel="icon" href="../../icons/icon.svg" />
+    
+  </head>
+
+  <body>
+    <div class="title-prompt sticky">
+      <h1><a href="../ENG-landing.html"><img class="small-badge" src="../../icons/go-back-arrow.svg" alt="go back arrow" /></a>
+        English - Post-NIHSS</h1>
+    </div>
+
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="#English-NIHSS-12">12: Cough</a></li>
+          <li><a href="#English-NIHSS-13">13: Dysphagia</a></li>
+          <li><a href="#English-NIHSS-14">14: Gait/Trunk/Limb Ataxia</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!--Exam here-->
+
+    <div class="slides-container" id="examSlides">
+        <div class="slide" data-question-id="12" >
+          <div class="title-prompt-exam">
+            <h2 id="English-NIHSS-12">12. Cough</h2>
+            <input type="checkbox" id="popover-12" class="popover-toggle" />
+            <label for="popover-12" class="popover-btn">
+              <img src="../../icons/question-in-circle.svg" alt="More icon">
+            </label>
+            <div class="popover">
+              <label for="popover-12" class="popover-backdrop" aria-hidden></label>
+              <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-12-title">
+                <label for="popover-12" class="popover-close" aria-hidden>✕</label>
+                <h2 id="popover-12-title">12. Cough</h2>
+                <p>Cough and dysphagia should be assessed in patients who are upright, alert, and responsive (NIHSS 1a = 0) and able to follow commands (NIHSS 1c = 0). 
+                  The patient is asked to cough. An absent or weak voluntary cough is scored as a 9 (5 for abnormal cough and 4 for dysphagia for items 13 and 14 respectively).</p>
+              </div>
+            </div>
+          </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-12.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Cough.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Normal cough.</button>
+            <button class="option-btn" data-points="5">5. Absent or weak voluntary cough.</button>
+          </div>
+        </div>
+        <div class="slide" data-question-id="13" id="English-NIHSS-13">
+          <div class="title-prompt-exam">
+            <h2>13. Dysphagia</h2>
+            <input type="checkbox" id="popover-13" class="popover-toggle" />
+            <label for="popover-13" class="popover-btn">
+              <img src="../../icons/question-in-circle.svg" alt="More icon">
+            </label>
+            <div class="popover">
+              <label for="popover-13" class="popover-backdrop" aria-hidden></label>
+              <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-13-title">
+                <label for="popover-13" class="popover-close" aria-hidden>✕</label>
+                <h2 id="popover-13-title">13. Dysphagia</h2>
+                <p>The patient is asked to cough. An absent or weak voluntary cough is scored as a 9 (5 for abnormal cough and 4 for dysphagia for item 13 and 14 respectively). Presence of anatomical abnormalities (palatal paralysis or asymmetry, tongue deviation) is then evaluated. If no anatomical abnormalities are present, the indirect swallowing screen is performed by asking the patient to swallow his/her own saliva. If the patient able to swallow his/her own saliva, the direct swallowing screen is performed from a cup of water with sequentially increasing volumes of water (5 mL, 10 mL, 20 mL, and 50 mL). The patient passes the direct swallowing test if there is no cough, throat clearing, or drooling for 1 minute, and is given a rating of 0 for no dysphagia. The indirect swallowing and direct swallowing tests are based on the Gugging Swallowing Screen.</p>
+              </div>
+            </div>
+          </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-13a.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Swallow your saliva.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-13b.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Drink this water.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. No dysphagia.</button>
+            <button class="option-btn" data-points="4">4. Absent or weak voluntary cough</button>
+            <button class="option-btn" data-points="4">4. Anatomical abnormalities (palatal paralysis or asymmetry, tongue deviation)</button>
+            <button class="option-btn" data-points="4">4. Indirect swallowing test (saliva)</button>
+            <button class="option-btn" data-points="4">4. Direct swallowing test (liquid, sequential swallows of 5 mL, 10 mL, 20 mL, 50 mL from a cup of water)</button>
+          </div>
+        </div>
+        <div class="slide" data-question-id="14" id="English-NIHSS-14">
+          <div class="title-prompt-exam">
+            <h2>14. Gait/Trunk Ataxia and Limb Ataxia</h2>
+            <input type="checkbox" id="popover-14" class="popover-toggle" />
+            <label for="popover-14" class="popover-btn">
+              <img src="../../icons/question-in-circle.svg" alt="More icon">
+            </label>
+            <div class="popover">
+              <label for="popover-14" class="popover-backdrop" aria-hidden></label>
+              <div class="popover-content" role="dialog" aria-modal="true" aria-labelledby="popover-14-title">
+                <label for="popover-14" class="popover-close" aria-hidden>✕</label>
+                <h2 id="popover-14-title">14. Gait/Trunk Ataxia and Limb Ataxia</h2>
+                <p>This is a modified version of NIHSS item 7 in which 3 points are scored instead of 2. This item is aimed at finding evidence of a unilateral cerebellar lesion. Test with eyes open. In case of visual defect, ensure testing is done within an intact visual field. 1) The finger-nose-finger and heel-shin tests are performed on both sides, and ataxia is scored only if present out of proportion to weakness. Ataxia is absent in the patient who cannot understand or is paralyzed. Only in the case of amputation or joint fusion, the examiner should record the score as untestable (UN) and clearly write the explanation for this choice. In case of blindness, test by having the patient touch nose from extended arm position. 2) The examiner instructs the patient to stand with feet together with eyes open for a few seconds and subsequently to walk naturally. If this test is normal, ask the patient to walk in tandem. In stroke patients who are unable to walk due to limb weakness, truncal ataxia should be evaluated in sitting position by assessing trunk control.</p>
+              </div>
+            </div>
+          </div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14a.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your left hand. Touch your nose. Touch my finger. Nose. Finger.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14b.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your right hand. Touch your nose. Touch my finger. Nose. Finger.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14c.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your left heel. Touch your right knee. Slide your foot down. Up. Down.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14d.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Use your right heel. Touch your left knee. Slide your foot down. Up. Down.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14e.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Stand up.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14f.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Walk back and forth.</p>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/Post-NIHSS/English-Post-NIHSS-14g.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Walk in a straight line with one foot in front of the other.</p>
+          <div class="options">
+            <button class="option-btn" data-points="0">0. Absent.</button>
+            <button class="option-btn" data-points="1">1. Present in one limb.</button>
+            <button class="option-btn" data-points="2">2. Present in two limbs.</button>
+            <button class="option-btn" data-points="3">3. Patients cannot walk or maintain a sitting position without assistance. Retro and/or lateropulsion can be present. Broad-based gait and increased sway of the body can be present.</button>
+            <button class="option-btn" data-points="UN">UN. Amputation or joint fusion, explain.</button>
+          </div>
+        </div>
+        <!-- Results Slide -->
+        <div class="missing-entries-container">
+        </div>
+        <div class="exam-complete-container">
+          <button class="complete-exam-btn" onclick="completeExam('ENG-Post-NIHSS', '../score-results.html')">Finalize Exam Details</button>
+          <div class="button-notice-message" style="display: none;">Answer all questions before continuing.</div>
+        </div>
+      <div class="slide" data-question-id="results">
+        <h2>Quiz Results</h2>
+        <p>Your total score is: <span class="total-score"></span></p>
+      </div>
+    </div>
+
+      <!-- <p>Current Score: <span class="total-score"></span></p> -->
+
+    <script type="module" src="../../exam.js"></script>
+
+    <script>
+      // Initialize the missing entries display when the page loads
+      function initMissingEntries() {
+        if (typeof updateMissingEntriesDisplay === 'function') {
+          updateMissingEntriesDisplay();
+          return true;
+        }
+        return false;
+      }
+      
+      // Try to initialize on DOMContentLoaded
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          // Try immediately, then with a delay if needed
+          if (!initMissingEntries()) {
+            setTimeout(initMissingEntries, 100);
+          }
+        });
+      } else {
+        // Page is already loaded, initialize immediately
+        if (!initMissingEntries()) {
+          setTimeout(initMissingEntries, 100);
+        }
+      }
+    </script>
+
+    <div class="exam-nav-links">
+      <a href="ENG-NIHSS.html" class="prev-exam">< English NIHSS </a>
+      <a href="ENG-SQ.html" class="next-exam">English Stroke Questionnaire ></a>
+      <a href="ENG-MRS.html" class="next-exam">English Modified Rankin Scale ></a>
+      <a href="ENG-Common-Responses.html" class="next-exam">English Common Responses ></a>
+      <a href="ENG-NEURO.html" class="next-exam">English Neurological Exam ></a>
+    </div>
+
+    <div class="navbar">
+      <a class="active" href="../../index.html">
+        <img src="../../icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
+        <p>Start An Exam</p>
+      </a>
+      <a href="../nihss-cards.html">
+        <img src="../../icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="../Saved-Scores.html">
+        <img src="../../icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="../more-info.html">
+        <img src="../../icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
+        <p>More</p>
+      </a>
+    </div>
+    <script src="../../src/audio-manager.js"></script>
+    <script type="module" src="../../src/main.js"></script>
+  </body>
+</html>

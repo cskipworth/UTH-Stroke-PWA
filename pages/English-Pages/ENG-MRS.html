@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+
+    <title>UTH Neuro Translation Tool</title>
+    <link rel="stylesheet" href="../../home.css">
+    <link rel="manifest" href="../../manifest.json" />
+    <link rel="icon" href="../../icons/icon.svg" />
+    <style>
+        .quiz-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #333333;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s;
+        }
+        .option-btn:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #28a745;
+            text-align: center;
+        }
+        .restart-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .restart-btn:hover {
+            background-color: #5a6268;
+        }
+        #mrs-reference-questions {
+            margin-top: 0.75rem;
+        }
+    </style>
+
+  </head>
+
+  <body>
+    <div class="title-prompt">
+      <h1><a href="../ENG-landing.html"><img class="small-badge" src="../../icons/go-back-arrow.svg" alt="go back arrow" /></a>
+        English - Modified Rankin Scale</h1>
+    </div>
+
+    <div class="page-contents">
+      <label>Select Manually:</label>
+      <div id="mrs-dropdown-container"></div>
+      <p><strong>OR</strong></p>
+      <break></break>
+      <label>Take the Quiz:</label>
+      <div class="quiz-container" id="quiz">
+        <!-- Content will be dynamically injected by JavaScript -->
+      </div>
+    </div>
+
+    <!--Reference questions with audio here-->
+    <div class="slides-container" id="mrs-reference-questions">
+        <div class="title-prompt-exam">
+          <h1>Modified Rankin Scale Questions</h1>
+        </div>
+      <div class="slide" data-question-id="mRS-01">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 1</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            Missing audio file reference: ../../audio/ENG/MRS/English-Modifiedrankinscale-01.mp3
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Have you had a stroke before?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-02">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 2</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-02.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Before your stroke symptoms started, could you live alone without any help from another person? This means being able to bathe, use the toilet, shop, prepare or get meals, and manage finances.</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-03">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 3</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-03.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Before your stroke symptoms started, could you walk from one room to another without help from another person?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-04">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 4</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-04.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Before your stroke symptoms started, could you sit up in bed without any help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-05">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 5</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-05.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you do everything that you were doing right before your stroke, even if slower and not as much?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-06">
+        <div class="title-prompt-exam">
+          <h2>Modified Rankin Scale 6</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-06.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Are you completely back to the way you were right before your stroke?</p>
+        </div>
+      </div>
+      
+      <div class="slide" data-question-id="mRS-extra-header">
+        <div class="title-prompt-exam">
+          <h1>Extra Modified Rankin Scale Questions</h1>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-01">
+        <div class="title-prompt-exam">
+          <h2>Reliance</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-01.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you shower without any help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-02">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-02.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you change clothes without any help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-03">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-03.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you prepare a meal for yourself without any help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-04">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-04.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you get food without any help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-05">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-05.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Are you getting meals delivered to you?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-06">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-06.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you pay your bills without help?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-07">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-07.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you go out of the house on your own?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-08">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-08.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you need someone to check up on you at least once a week?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-09">
+        <div class="title-prompt-exam">
+          <h2>Walking and mobility</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-09.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you use a cane?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-10">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-10.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you use a walker?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-11">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-11.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you use a wheelchair?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-12">
+        <div class="title-prompt-exam">
+          <h2>Bedbound</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-12.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Are you in bed all the time?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-13">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-13.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Is there always someone nearby to help you?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-14">
+        <div class="title-prompt-exam">
+          <h2>Activities</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-14.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you still do your hobbies and social activities like you did before the stroke?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-15">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-15.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Have you had to work less because of the stroke?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-16">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-16.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you still take care of your family the way you did before the stroke?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-17">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-17.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Are there activities you can no longer do because of the stroke?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-18">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-18.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you drive a car?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-19">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-19.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you ride a scooter or motorcycle?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-20">
+        <div class="title-prompt-exam">
+          <h2>Residual symptoms</h2>
+        </div>
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-20.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Can you read, write, and speak as well as you did before the stroke?</p>
+        </div>
+      </div>
+
+      <div class="slide" data-question-id="mRS-extra-21">
+        <div>
+          <!-- <audio controls>
+            <source src="../../audio/ENG/MRS/English-Modifiedrankinscale-extra-21.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio> -->
+          <p>E: Do you experience residual sensory deficits, weakness, difficulty swallowing, or vision problems related to your stroke?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-nav-links">
+      <a href="ENG-NIHSS.html" class="prev-exam">< English NIHSS </a>
+      <a href="ENG-Post-NIHSS.html" class="prev-exam">< English Post-NIHSS  </a>
+      <a href="ENG-SQ.html" class="prev-exam">< English Stroke Questionnaire  </a>
+      <a href="ENG-Common-Responses.html" class="next-exam">English Common Responses ></a>
+      <a href="ENG-NEURO.html" class="next-exam">English Neurological Exam ></a>
+    </div>
+
+    <div class="navbar">
+      <a class="active" href="../../index.html">
+        <img src="../../icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
+        <p>Start An Exam</p>
+      </a>
+      <a href="../nihss-cards.html">
+        <img src="../../icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="../Saved-Scores.html">
+        <img src="../../icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="../more-info.html">
+        <img src="../../icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
+        <p>More</p>
+      </a>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    <script src="../../src/mrs-dropdown.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        renderMRSDropdown('mrs-dropdown-container', getCurrentMetadataModifiedRankinValue());
+      });
+    </script>
+    <script src="../../src/mrs-branching-quiz.js"></script>
+  </body>
+</html>
