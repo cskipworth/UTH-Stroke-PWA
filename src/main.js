@@ -7,15 +7,15 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
       const reg = await navigator.serviceWorker.register('/sw.js');
-      statusEl.textContent = `Service worker: registered (scope: ${reg.scope})`;
+      if (statusEl) statusEl.textContent = `Service worker: registered (scope: ${reg.scope})`;
       console.log('Service worker registered:', reg);
     } catch (err) {
-      statusEl.textContent = 'Service worker: registration failed';
+      if (statusEl) statusEl.textContent = 'Service worker: registration failed';
       console.error('Service worker registration failed:', err);
     }
   });
 } else {
-  statusEl.textContent = 'Service worker: unsupported in this browser';
+  if (statusEl) statusEl.textContent = 'Service worker: unsupported in this browser';
 }
 
 // Swipe-to-go-back functionality for mobile

@@ -4,6 +4,16 @@ const EXAM_METADATA_KEY = 'examMetadata';
 let currentExamID = null;
 let isEditingExam = false;
 
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 /**
  * Initialize the score-results page with current exam data
  */
@@ -204,47 +214,47 @@ function renderMetadataForm(metadata) {
   form.innerHTML = `
     <div class="metadata-field">
       <label>Exam Date & Time:</label>
-      <span class="metadata-value" id="examDate">${metadata.examDate}</span>
+      <span class="metadata-value" id="examDate">${escapeHTML(metadata.examDate)}</span>
     </div>
 
     <div class="metadata-field">
-      <label>Name:</label>
-      <input type="text" class="editable-field" id="patientName" value="${metadata.patientName || ''}" placeholder="Enter patient name">
+      <label for="patientName">Name:</label>
+      <input type="text" class="editable-field" id="patientName" value="${escapeHTML(metadata.patientName || '')}" placeholder="Enter patient name">
     </div>
 
     <div class="metadata-field">
-      <label>ID #:</label>
-      <input type="text" class="editable-field" id="patientID" value="${metadata.patientID || ''}" placeholder="Enter patient ID">
+      <label for="patientID">ID #:</label>
+      <input type="text" class="editable-field" id="patientID" value="${escapeHTML(metadata.patientID || '')}" placeholder="Enter patient ID">
     </div>
 
     <div class="metadata-field">
-      <label>DOB:</label>
-      <input type="date" class="editable-field" id="dateOfBirth" value="${metadata.dateOfBirth || ''}">
+      <label for="dateOfBirth">DOB:</label>
+      <input type="date" class="editable-field" id="dateOfBirth" value="${escapeHTML(metadata.dateOfBirth || '')}">
     </div>
 
     <div class="metadata-field">
-      <label>Last Known Well:</label>
-      <input type="time" class="editable-field" id="lastKnownWell" value="${metadata.lastKnownWell || ''}">
+      <label for="lastKnownWell">Last Known Well:</label>
+      <input type="time" class="editable-field" id="lastKnownWell" value="${escapeHTML(metadata.lastKnownWell || '')}">
     </div>
 
     <div class="metadata-field">
-      <label>NIHSS Score:</label>
+      <label for="nihssScore">NIHSS Score:</label>
       <span class="score-display">
-        <input type="number" class="editable-field score-input" id="nihssScore" min="0" max="42" value="${metadata.nihssScore || 0}">
+        <input type="number" class="editable-field score-input" id="nihssScore" min="0" max="42" value="${escapeHTML(metadata.nihssScore || 0)}">
         <span class="score-max"> / 42</span>
       </span>
       <div class="error-message" id="nihssScoreError" style="display: none; color: #d32f2f; font-size: 0.9em; margin-top: 0.25rem;">Invalid Score.</div>
     </div>
 
     <div class="metadata-field">
-      <label>Modified Rankin Scale:</label>
+      <label for="modifiedRankin">Modified Rankin Scale:</label>
       <select class="editable-field" id="modifiedRankin" ${!metadata.modifiedRankin ? 'required' : ''}>
         ${getMetadataModifiedRankinOptions(metadata)}
       </select>
     </div>
 
     <div class="metadata-field">
-      <label>Interval:</label>
+      <label for="interval">Interval:</label>
       <select class="editable-field" id="interval">
         <option value="" ${!metadata.interval ? 'selected disabled hidden' : ''}>Choose a score</option>
         <option value="Outside hospital" ${metadata.interval === 'Outside hospital' ? 'selected' : ''}>Outside hospital</option>
@@ -260,13 +270,13 @@ function renderMetadataForm(metadata) {
     </div>
 
     <div class="metadata-field">
-      <label>Location:</label>
-      <input type="text" class="editable-field location-input" id="location" value="${metadata.location || ''}" placeholder="Enter location">
+      <label for="location">Location:</label>
+      <input type="text" class="editable-field location-input" id="location" value="${escapeHTML(metadata.location || '')}" placeholder="Enter location">
     </div>
 
     <div class="metadata-field">
-      <label>Notes:</label>
-      <textarea class="editable-field notes-input" id="notes" placeholder="Enter notes">${metadata.notes || ''}</textarea>
+      <label for="notes">Notes:</label>
+      <textarea class="editable-field notes-input" id="notes" placeholder="Enter notes">${escapeHTML(metadata.notes || '')}</textarea>
     </div>
   `;
 }
@@ -322,18 +332,21 @@ function renderAnswersTable(answers) {
   
   orderedAnswers.forEach(answer => {
     const examDisplay = formatExamName(answer.exam);
-    let answerCell = `${answer.text}; ${answer.points}/${answer.maxPoints}`;
+    const pointsDisplay = answer.points === 'UN'
+      ? 'UN (untestable)'
+      : `${escapeHTML(answer.points)}/${escapeHTML(answer.maxPoints)}`;
+    let answerCell = `${escapeHTML(answer.text)}; ${pointsDisplay}`;
     
     // Add UN reason text if it exists
     if (answer.unReasonText) {
-      answerCell += `<br><span style="font-size: 0.9em; color: #555; margin-top: 0.25rem; display: block;"><em>Reason: ${answer.unReasonText}</em></span>`;
+      answerCell += `<br><span style="font-size: 0.9em; color: #555; margin-top: 0.25rem; display: block;"><em>Reason: ${escapeHTML(answer.unReasonText)}</em></span>`;
     }
     
     tableHTML += `
       <tr>
-        <td class="exam-answers-table-exam">${examDisplay}</td>
-        <td>${answer.number}</td>
-        <td>${answer.title}</td>
+        <td class="exam-answers-table-exam">${escapeHTML(examDisplay)}</td>
+        <td>${escapeHTML(answer.number)}</td>
+        <td>${escapeHTML(answer.title)}</td>
         <td>${answerCell}</td>
       </tr>
     `;

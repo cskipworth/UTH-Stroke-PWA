@@ -1,4 +1,5 @@
-const CACHE_NAME = 'uth-stroke-pwa-v3';
+const CACHE_PREFIX = 'uth-stroke-pwa-';
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -19,13 +20,21 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
-      keys.map((k) => { if (k !== CACHE_NAME) return caches.delete(k); })
+      keys.map((key) => {
+        if (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) {
+          return caches.delete(key);
+        }
+      })
     ))
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) {
+    return;
+  }
+
   // Cache-first strategy for app shell
   event.respondWith(
     caches.match(event.request).then((cached) => {

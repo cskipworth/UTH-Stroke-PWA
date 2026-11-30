@@ -149,7 +149,9 @@ function generateShareText(exam, metadata = {}) {
         if (answer.text && answer.points !== undefined) {
             const questionTitle = getQuestionTitle(questionId);
             text += `${questionTitle}\n`;
-            text += `${answer.points} point${answer.points !== 1 ? 's' : ''}\n`;
+            text += answer.points === 'UN'
+                ? 'UN (untestable)\n'
+                : `${answer.points} point${answer.points !== 1 ? 's' : ''}\n`;
             text += `Answer: ${answer.text}\n`;
             if (answer['un-reason-text']) {
                 text += `Reason: ${answer['un-reason-text']}\n`;

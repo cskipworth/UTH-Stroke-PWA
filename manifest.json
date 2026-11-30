@@ -3,6 +3,7 @@
   "short_name": "UTH Stroke",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#3367D6",
   "description": "A Progressive Web App for the UTH Stroke project.",

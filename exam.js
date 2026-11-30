@@ -1,3 +1,5 @@
+import { normalizePoints, numericPoints, sumNumericPoints } from './src/exam-scoring.mjs';
+
 const carousel = document.getElementById('examSlides');
 const slides = document.querySelectorAll('.slide');
 const buttons = document.querySelectorAll('.option-btn');
@@ -14,6 +16,16 @@ let currentExamName = '';
 // LocalStorage keys for exam answers
 const EXAM_ANSWERS_KEY = 'examAnswers';
 const EXAM_HISTORY_KEY = 'examHistory';
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
 
 /**
  * Detect current exam name from page URL
@@ -46,7 +58,7 @@ function generateExamID() {
 /**
  * Save answer to localStorage with data-points and button text
  * @param {string} questionId - The question ID (data-question-id)
- * @param {number} points - The data-points value
+ * @param {number|string} points - The data-points value, including "UN" for untestable
  * @param {string} answerText - The text content of the selected button
  * @param {string} examName - The name of the current exam (optional, uses global if available)
  * @param {string} unReasonText - The explanation text for UN (Untestable) selections (optional)
@@ -101,7 +113,7 @@ function saveExamToHistory(examName) {
         const answers = getAnswersFromStorage();
         
         // Calculate total score
-        const totalPoints = Object.values(answers).reduce((sum, answer) => sum + answer.points, 0);
+        const totalPoints = sumNumericPoints(Object.values(answers).map(answer => answer.points));
         
         // Create exam record
         const examRecord = {
@@ -135,7 +147,7 @@ function updateExamInHistory(examID, examName) {
         const answers = getAnswersFromStorage();
         
         // Calculate total score
-        const totalPoints = Object.values(answers).reduce((sum, answer) => sum + answer.points, 0);
+        const totalPoints = sumNumericPoints(Object.values(answers).map(answer => answer.points));
         
         // Get history and find the exam to update
         let history = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY)) || [];
@@ -271,7 +283,9 @@ function optionsListener() {
             // Use per-slide storage (quizScores) keyed by data-question-id so
             // each slide's points are retained and the total can be updated
             const questionId = parentTile && parentTile.dataset ? parentTile.dataset.questionId : null;
-            const newPoints = parseInt(clicked.getAttribute('data-points'), 10) || 0;
+            const pointsValue = clicked.getAttribute('data-points');
+            const newPoints = normalizePoints(pointsValue);
+            const newNumericPoints = numericPoints(newPoints);
             const answerText = clicked.textContent.trim();
 
             // Clear other option UI for this slide
@@ -350,7 +364,7 @@ function optionsListener() {
             });
 
             // Store/update the score for this question
-            const prevPoints = questionId ? (quizScores[questionId] || 0) : 0;
+            const prevPoints = questionId ? numericPoints(quizScores[questionId]) : 0;
             if (questionId) quizScores[questionId] = newPoints;
 
             // Save answer to localStorage with both points and text
@@ -359,7 +373,7 @@ function optionsListener() {
             }
 
             // Recalculate totalScore as delta (keeps existing external uses intact)
-            totalScore = totalScore - prevPoints + newPoints;
+            totalScore = totalScore - prevPoints + newNumericPoints;
 
             // Update clicked button UI
             clicked.classList.add('selected');
@@ -412,7 +426,8 @@ function renderResultsBreakdown(resultsSlide) {
         const titleEl = slide.querySelector('h2');
         const title = titleEl ? titleEl.innerText.trim() : `Question ${qid}`;
         const pts = quizScores[qid] !== undefined ? quizScores[qid] : 0;
-        lines.push(`<div><strong>${title}</strong>: ${pts} points</div>`);
+        const scoreLabel = pts === 'UN' ? 'UN (untestable)' : `${pts} points`;
+        lines.push(`<div><strong>${escapeHTML(title)}</strong>: ${escapeHTML(scoreLabel)}</div>`);
     });
 
     breakdown.innerHTML = lines.join('\n');
@@ -448,11 +463,12 @@ function updateResultsBreakdownAlways() {
         const titleEl = slide.querySelector('h2');
         const title = titleEl ? titleEl.innerText.trim() : `Question ${qid}`;
         const pts = quizScores[qid] !== undefined ? quizScores[qid] : 0;
-        let line = `<div><strong>${title}</strong>: ${pts} points</div>`;
+        const scoreLabel = pts === 'UN' ? 'UN (untestable)' : `${pts} points`;
+        let line = `<div><strong>${escapeHTML(title)}</strong>: ${escapeHTML(scoreLabel)}</div>`;
         
         // Add UN reason text if it exists
         if (answers[qid] && answers[qid]['un-reason-text']) {
-            line += `<div style="margin-left: 1rem; font-size: 0.9em; color: #555; margin-top: 0.25rem;"><em>Reason: ${answers[qid]['un-reason-text']}</em></div>`;
+            line += `<div style="margin-left: 1rem; font-size: 0.9em; color: #555; margin-top: 0.25rem;"><em>Reason: ${escapeHTML(answers[qid]['un-reason-text'])}</em></div>`;
         }
         
         lines.push(line);
@@ -659,7 +675,7 @@ function restorePreviousAnswers() {
     });
     
     // Recalculate total score from restored answers
-    totalScore = Object.values(quizScores).reduce((sum, points) => sum + points, 0);
+    totalScore = Object.values(quizScores).reduce((sum, points) => sum + numericPoints(points), 0);
 }
 
 // Sort question IDs by numeric prefix first, then any trailing alpha suffix.
@@ -733,7 +749,7 @@ updateResultsBreakdownAlways();
 const scrollToQuestionId = sessionStorage.getItem('scrollToQuestionId');
 if (scrollToQuestionId) {
     // Find the slide with the matching question ID and scroll to it
-    const targetSlide = document.querySelector(`[data-question-id="${scrollToQuestionId}"]`);
+    const targetSlide = [...slides].find(slide => slide.dataset.questionId === scrollToQuestionId);
     if (targetSlide) {
         // Use requestAnimationFrame to ensure DOM is fully rendered before scrolling
         requestAnimationFrame(() => {

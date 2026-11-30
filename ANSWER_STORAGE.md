@@ -5,7 +5,7 @@ This document describes the localStorage-based answer persistence system impleme
 ## Overview
 
 The exam system now automatically saves user answers to browser `localStorage` with the following data for each answer:
-- **points**: The numeric value from `data-points` attribute
+- **points**: The numeric value from `data-points`, or the string `"UN"` for untestable selections
 - **text**: The exact text content of the selected button
 - **timestamp**: When the answer was recorded (ISO format)
 - **exam**: The name of the exam being taken
@@ -19,7 +19,7 @@ Answers are stored and can be accessed across multiple pages without requiring s
 Saves an answer for a specific question.
 - **Parameters**:
   - `questionId` (string): The value of `data-question-id` attribute from the slide
-  - `points` (number): The point value for this answer
+  - `points` (number|string): The point value, or `"UN"` for an untestable answer
   - `answerText` (string): The text content of the button clicked
   - `examName` (string, optional): The name of the current exam (defaults to global `currentExamName`)
   - `unReasonText` (string, optional): The explanation text if "UN" (Untestable) was selected
