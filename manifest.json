@@ -1,7 +1,7 @@
 {
   "name": "UTH Stroke PWA",
   "short_name": "UTH Stroke",
-  "start_url": "/",
+  "start_url": "/UTH-Stroke-PWA/index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
