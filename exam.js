@@ -552,6 +552,7 @@ function updateSidebarCompletionStatuses() {
     const answers = getAnswersFromStorage();
     sidebarLinks.forEach(link => {
         link.classList.remove('sidebar-link-missing', 'sidebar-link-complete');
+        if (link.classList.contains('sidebar-link-neutral')) return;
 
         const targetId = decodeURIComponent(link.hash.slice(1));
         const target = document.getElementById(targetId);
