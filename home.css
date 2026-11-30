@@ -474,7 +474,7 @@ header {
     width: 80%;
     min-width: 17.5rem;
     margin: 0.62rem auto;
-    padding: 0.62rem;
+    padding: 0.5rem 2rem;
     cursor: pointer;
     background-color: #37547a;
     color: white;
@@ -677,17 +677,18 @@ header {
     margin: 0;
 }
 
-/* Secondary Exams Section Styles */
-.secondary-exams {
+/* Page Buttons Section Styles */
+.page-buttons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 0.75rem;
     justify-content: center;
     max-width: 50rem;
     margin: 0 auto;
+    padding: 0 2rem;
 }
 
-.secondary-exams a {
+.page-buttons a {
     padding: 0.75rem 1rem;
     background-color: #37547a;
     color: white;
@@ -698,13 +699,13 @@ header {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.secondary-exams a:hover {
+.page-buttons a:hover {
     background-color: #5a7fa8;
     transform: translateY(-0.125rem);
     box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
 }
 
-.secondary-exams a:active {
+.page-buttons a:active {
     transform: translateY(0);
     background-color: #2d4563;
 }
@@ -1121,6 +1122,7 @@ label.popover-btn img {
 .slide p {
     display: block;
     margin: 0.5rem 0;
+    padding: 0rem 3rem;
     place-content: center;
 }
 
