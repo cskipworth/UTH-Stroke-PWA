@@ -125,7 +125,6 @@ export function seedSampleExamData() {
           points: selectedOption.points,
           text: selectedOption.text,
           timestamp: now,
-          exam: 'SPA-NIHSS'
         };
 
         if (selectedOption.points === 'UN') {
@@ -143,7 +142,7 @@ export function seedSampleExamData() {
 
     const sampleExam = {
       examID: sampleExamID,
-      examName: 'SPA-NIHSS',
+      examName: 'DEMO',
       completedAt: now,
       totalScore,
       answers: sampleAnswers
