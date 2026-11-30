@@ -543,9 +543,38 @@ function getAllMissingQuestions() {
 }
 
 /**
+ * Match sidebar links to required questions and reflect their saved-answer status.
+ */
+function updateSidebarCompletionStatuses() {
+    const sidebarLinks = document.querySelectorAll('.sidebar a[href*="#"]');
+    if (!sidebarLinks.length) return;
+
+    const answers = getAnswersFromStorage();
+    sidebarLinks.forEach(link => {
+        link.classList.remove('sidebar-link-missing', 'sidebar-link-complete');
+
+        const targetId = decodeURIComponent(link.hash.slice(1));
+        const target = document.getElementById(targetId);
+        const slide = target && target.closest('.slide');
+        const questionId = slide && slide.dataset.questionId;
+        const requiredQuestion = REQUIRED_EXAM_QUESTIONS.find(question =>
+            question.id === questionId && question.exam === currentExamName
+        );
+
+        if (!requiredQuestion) return;
+
+        const isAnswered = Boolean(answers[requiredQuestion.id]);
+        link.classList.add(isAnswered ? 'sidebar-link-complete' : 'sidebar-link-missing');
+        link.setAttribute('aria-label', `${link.textContent.trim()} — ${isAnswered ? 'completed' : 'incomplete'}`);
+    });
+}
+
+/**
  * Update the missing entries display and button state
  */
 function updateMissingEntriesDisplay() {
+    updateSidebarCompletionStatuses();
+
     const { allAnswered, allMissingQuestions } = checkAllQuestionsAnswered();
     const finalizeBtn = document.querySelector('.complete-exam-btn');
     const missingEntriesDiv = document.querySelector('.missing-entries-container');

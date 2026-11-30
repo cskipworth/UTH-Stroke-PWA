@@ -346,6 +346,20 @@ header {
   color: #37547a;
 }
 
+.sidebar a.sidebar-link-missing,
+.sidebar a.sidebar-link-missing:hover {
+    background-color: #fff3cd;
+    border-left-color: #e0a800;
+    color: #664d03;
+}
+
+.sidebar a.sidebar-link-complete,
+.sidebar a.sidebar-link-complete:hover {
+    background-color: #d1e7dd;
+    border-left-color: #198754;
+    color: #0f5132;
+}
+
 @media (max-width: 700px) {
     :root {
         --sidebar-width: 8rem;
