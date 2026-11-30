@@ -19,21 +19,22 @@
     </div>
 
     <div class="page-contents-card">
-      <input type="checkbox" id="cardPopoverToggle" class="popover-toggle" />
-      <div class="popover">
-        <label for="cardPopoverToggle" class="popover-backdrop" aria-hidden></label>
-        <div class="popover-content" role="dialog" aria-modal="true">
-          <label for="cardPopoverToggle" class="popover-close" aria-hidden>✕</label>
-          <div class="big-phrases">
-            <p>Usted sabe cómo</p>
-            <p>Con los pies sobre la tierra</p>
-            <p>Llegué del trabjo a mis casa</p>
-            <p>Cerca de la mesa en el comedor</p>
-            <p>Anoche lo escucharon hablar en la radio</p>
-          </div>
+      <section class="nihss-card-deck" aria-label="Spanish phrase cards">
+        <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
+          <span aria-hidden="true">&#8592;</span>
+        </button>
+        <div class="nihss-card-phrases" aria-live="polite">
+          <p>Usted sabe cómo</p>
+          <p>Con los pies sobre la tierra</p>
+          <p>Llegué del trabjo a mis casa</p>
+          <p>Cerca de la mesa en el comedor</p>
+          <p>Anoche lo escucharon hablar en la radio</p>
         </div>
-      </div>
-      <label for="cardPopoverToggle" id="displayCardBtn">Display Card</label>
+        <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+        <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+      </section>
       <audio controls>
         <source src="../../audio/SPA/NIHSS/Spanish-NIHSS-9c.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
@@ -62,5 +63,6 @@
     </div>
     <script src="../../src/audio-manager.js"></script>
     <script type="module" src="/src/main.js"></script>
+    <script type="module" src="../../src/nihss-card-deck.js"></script>
   </body>
 </html>
