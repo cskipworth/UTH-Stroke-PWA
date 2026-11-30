@@ -124,41 +124,38 @@ function generateShareText(exam, metadata = {}) {
     if (!exam) return '';
     
     let text = 'Stroke Assessment\n';
-    text += `${formatExamNameForDisplay(exam.examName)}\n`;
     text += `Completed: ${formatDateForDisplay(exam.completedAt)}\n\n`;
     
-    text += `Exam ID: ${exam.examID}\n\n`;
-    
-    text += `Total Score: ${exam.totalScore}\n\n`;
-    
-    text += 'Exam Details:\n';
-    text += `Name: ${metadata.patientName || 'N/A'}\n`;
-    text += `ID #: ${metadata.patientID || 'N/A'}\n`;
-    text += `DOB: ${metadata.dateOfBirth || 'N/A'}\n`;
-    text += `Last Known Well: ${metadata.lastKnownWell || 'N/A'}\n`;
-    text += `NIHSS Score: ${metadata.nihssScore || 0} / 42\n`;
-    text += `Modified Rankin: ${metadata.modifiedRankin || 'N/A'}\n`;
-    text += `Interval: ${metadata.interval || 'N/A'}\n`;
-    text += `Location: ${metadata.location || 'N/A'}\n`;
-    text += `Notes: ${metadata.notes || 'N/A'}\n\n`;
-    
-    text += 'Answers Breakdown:\n';
+    text += `NIHSS Score: ${exam.totalScore}\n\n`;
+
     const answers = exam.answers || {};
     const orderedEntries = getOrderedQuestionEntries(answers);
     orderedEntries.forEach(([questionId, answer]) => {
         if (answer.text && answer.points !== undefined) {
             const questionTitle = getQuestionTitle(questionId);
-            text += `${questionTitle}\n`;
+            text += `${questionTitle}`;
+            text += ': ';
             text += answer.points === 'UN'
                 ? 'UN (untestable)\n'
                 : `${answer.points} point${answer.points !== 1 ? 's' : ''}\n`;
-            text += `Answer: ${answer.text}\n`;
-            if (answer['un-reason-text']) {
-                text += `Reason: ${answer['un-reason-text']}\n`;
-            }
-            text += '\n';
         }
     });
+
+    const metadataLines = [
+        ['Name', metadata.patientName],
+        ['ID #', metadata.patientID],
+        ['DOB', metadata.dateOfBirth],
+        ['Last Known Well', metadata.lastKnownWell],
+        ['Modified Rankin', metadata.modifiedRankin],
+        ['Interval', metadata.interval],
+        ['Location', metadata.location],
+        ['Notes', metadata.notes]
+    ].filter(([, value]) => value !== null && value !== undefined && String(value).trim() !== '')
+        .map(([label, value, suffix = '']) => `${label}: ${value}${suffix}`);
+
+    if (metadataLines.length > 0) {
+        text += `\nExtra Exam Details:\n${metadataLines.join('\n')}\n\n`;
+    }
     
     return text;
 }
