@@ -13,14 +13,13 @@
 
   <body>
     <div id="termsPopupOverlay" class="terms-popup-overlay">
-      <div class="terms-popup-content">
-        <h2>Terms of Use</h2>
+      <div class="terms-popup-content" role="dialog" aria-modal="true" aria-labelledby="termsPopupTitle">
+        <h2 id="termsPopupTitle">Before you begin</h2>
         <div class="terms-popup-text">
-          <p>Neuro Translation Tool is a communication and educational tool for healthcare professionals. It does not replace clinical judgment, professional training, or certified medical interpretation services. You are responsible for independently evaluating your patient and making all clinical decisions. Although our clinical content and translations are reviewed by qualified healthcare and language professionals whenever feasible, errors, omissions, translation differences, or technical issues may occur.</p>
-          <p>Do not enter protected health information (PHI), such as patient names, medical record numbers, or dates of birth, into the application. To the fullest extent permitted by law, Neuro Translation Tool and its developers cannot be held responsible for clinical decisions, actions, or patient outcomes resulting from use of the Application.</p>
-          <p>By using Neuro Translation, you acknowledge that you have read and agree to our <a class="terms-inline-link" href="pages/more-info.html#legal" target="_blank">Terms and Conditions</a>.</p>
-          <button id="acceptTermsBtn" class="close-popup-btn">Accept</button>
+          <p>A communication aid for healthcare professionals—not a substitute for clinical judgment, training, or certified medical interpreters. Confirm understanding and follow institutional interpreter policies.</p>
+          <p><strong>Do not enter protected health information (PHI).</strong> Content or translations may contain errors. You remain responsible for clinical decisions and outcomes. Continuing means you agree to the <a class="terms-inline-link" href="pages/more-info.html#legal" target="_blank" rel="noopener">Terms and Conditions</a>.</p>
         </div>
+        <button id="acceptTermsBtn" class="close-popup-btn">Accept</button>
       </div>
     </div>
 
