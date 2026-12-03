@@ -1,4 +1,4 @@
-# UTH Stroke PWA — Starter
+# UTH Stroke PWA
 
 This is a Progressive Web App commissioned by UTH as a resource for health care professionals in diagnosing and treating stroke. 
 
