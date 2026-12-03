@@ -1,5 +1,44 @@
 import { seedSampleExamData } from './sample-seed.js';
 
+// Keep the fixed navbar outside the scroll container so the scrollbar stops at its top edge.
+const fixedNavbar = document.querySelector('.navbar');
+if (fixedNavbar) {
+  document.documentElement.append(fixedNavbar);
+
+  const syncNavbarScrollbarPadding = () => {
+    const scrollbarProbe = document.createElement('div');
+    scrollbarProbe.setAttribute('aria-hidden', 'true');
+    scrollbarProbe.style.cssText = 'position:fixed;top:0;left:-200px;width:100px;height:100px;overflow:scroll;visibility:hidden;pointer-events:none;border:0;padding:0;';
+    document.documentElement.append(scrollbarProbe);
+    const scrollbarWidth = Math.max(0, scrollbarProbe.offsetWidth - scrollbarProbe.clientWidth);
+    scrollbarProbe.remove();
+    document.documentElement.style.setProperty('--navbar-scrollbar-padding', `${scrollbarWidth}px`);
+  };
+
+  syncNavbarScrollbarPadding();
+  requestAnimationFrame(syncNavbarScrollbarPadding);
+  window.addEventListener('resize', syncNavbarScrollbarPadding, { passive: true });
+}
+
+const stickyExamHeader = document.querySelector('.title-prompt.sticky');
+const examSidebar = document.querySelector('.sidebar');
+if (stickyExamHeader && examSidebar && fixedNavbar) {
+  const syncSidebarBounds = () => {
+    const headerHeight = stickyExamHeader.getBoundingClientRect().height;
+    const navbarHeight = window.innerHeight - fixedNavbar.getBoundingClientRect().top;
+    document.documentElement.style.setProperty('--sidebar-top', `${headerHeight}px`);
+    document.documentElement.style.setProperty('--bottom-nav-height', `${navbarHeight}px`);
+  };
+
+  syncSidebarBounds();
+  window.addEventListener('resize', syncSidebarBounds, { passive: true });
+  if ('ResizeObserver' in window) {
+    const sidebarBoundsObserver = new ResizeObserver(syncSidebarBounds);
+    sidebarBoundsObserver.observe(stickyExamHeader);
+    sidebarBoundsObserver.observe(fixedNavbar);
+  }
+}
+
 // Register the service worker and update the UI with status.
 const statusEl = document.getElementById('sw-status');
 
@@ -67,3 +106,9 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('DOMContentLoaded', seedSampleExamData);
+
+const normalizePath = (pathname) => pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '/') || '/';
+document.querySelectorAll('.navbar a.active').forEach((link) => {
+  const isCurrentPage = normalizePath(new URL(link.href, location.href).pathname) === normalizePath(location.pathname);
+  link.setAttribute('aria-current', isCurrentPage ? 'page' : 'location');
+});

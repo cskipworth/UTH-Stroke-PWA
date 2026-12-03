@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
-    <meta name="theme-color" content="#3367D6" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#294f73" />
 
     <title>UTH Neuro Translation Tool</title>
     <link rel="stylesheet" href="./home.css">
@@ -12,58 +12,69 @@
   </head>
 
   <body>
-    <div class="title-prompt">
-      <h1>Stroke & Neurological Exam Translation Tool</h1>
-    </div>
-
-    <div class="page-contents">
-
-      <div id="termsPopupOverlay" class="terms-popup-overlay">
-        <div class="terms-popup-content">
-          <h2>Terms of Use</h2>
-          <div class="terms-popup-text">
-            <p>Neuro Translation Tool is a communication and educational tool for healthcare professionals. It does not replace clinical judgment, professional training, or certified medical interpretation services. You are responsible for independently evaluating your patient and making all clinical decisions. Although our clinical content and translations are reviewed by qualified healthcare and language professionals whenever feasible, errors, omissions, translation differences, or technical issues may occur.</p>
-            <p>Do not enter protected health information (PHI), such as patient names, medical record numbers, or dates of birth, into the application. To the fullest extent permitted by law, Neuro Translation Tool and its developers cannot be held responsible for clinical decisions, actions, or patient outcomes resulting from use of the Application.</p>
-            <p>By using Neuro Translation, you acknowledge that you have read and agree to our 
-              <a href="pages/more-info.html#legal" target="_blank" style="background-color: transparent; color: blue; text-decoration: underline; padding: 0; border: none;">Terms and Conditions</a>.</p>
-            <button id="acceptTermsBtn" class="close-popup-btn">Accept</button>
-          </div>
+    <div id="termsPopupOverlay" class="terms-popup-overlay">
+      <div class="terms-popup-content">
+        <h2>Terms of Use</h2>
+        <div class="terms-popup-text">
+          <p>Neuro Translation Tool is a communication and educational tool for healthcare professionals. It does not replace clinical judgment, professional training, or certified medical interpretation services. You are responsible for independently evaluating your patient and making all clinical decisions. Although our clinical content and translations are reviewed by qualified healthcare and language professionals whenever feasible, errors, omissions, translation differences, or technical issues may occur.</p>
+          <p>Do not enter protected health information (PHI), such as patient names, medical record numbers, or dates of birth, into the application. To the fullest extent permitted by law, Neuro Translation Tool and its developers cannot be held responsible for clinical decisions, actions, or patient outcomes resulting from use of the Application.</p>
+          <p>By using Neuro Translation, you acknowledge that you have read and agree to our <a class="terms-inline-link" href="pages/more-info.html#legal" target="_blank">Terms and Conditions</a>.</p>
+          <button id="acceptTermsBtn" class="close-popup-btn">Accept</button>
         </div>
       </div>
-
-      <div class="start-here-badge">
-        <h4>SELECT A LANGUAGE TO BEGIN</h4>
-      </div>
-      <div>
-        <a href="pages/ENG-landing.html" style="font-weight:bold;">English</a>
-        <a href="pages/SPA-landing.html" style="font-weight:bold;">Spanish</a>
-        <!-- <a href="pages/VIE-landing.html" style="font-weight:bold;">Vietnamese</a>
-        <a href="pages/CMN-landing.html" style="font-weight:bold;">Mandarin</a>
-        <a href="pages/YUE-landing.html" style="font-weight:bold;">Cantonese</a> -->
-      </div>
-      <div class="start-here-badge">
-        <h5>(MORE LANGUAGES COMING SOON!)</h5>
-      </div>
     </div>
 
-    <div class="navbar">
-      <a class="active" href="index.html">
-        <img src="icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
-        <!--<p><b>START</b></p>-->
+    <main class="home-shell">
+      <section class="home-hero" aria-labelledby="home-title">
+        <p class="home-eyebrow">UTH NEURO TRANSLATION TOOL</p>
+        <h1 id="home-title">Stroke and neurological exam support</h1>
+        <p class="home-hero-copy">Use guided, patient-facing prompts to support your exam across available languages.</p>
+      </section>
+
+      <section class="language-picker" aria-labelledby="language-title">
+        <div class="language-picker-heading">
+          <p class="home-eyebrow">GET STARTED</p>
+          <h2 id="language-title">Choose a language</h2>
+          <p>Select the language you will use with the patient.</p>
+        </div>
+        <div class="language-grid">
+          <a class="language-card" href="pages/ENG-landing.html">
+            <span class="language-card-name">English</span>
+            <span class="language-card-copy">Start an assessment just in English</span>
+            <span class="language-card-arrow" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="language-card" href="pages/SPA-landing.html" lang="es">
+            <span class="language-card-name">Español</span>
+            <span class="language-card-copy">Start an assessment in Spanish</span>
+            <span class="language-card-arrow" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+        <p class="language-note">Additional languages are in development.</p>
+      </section>
+
+      <footer class="home-footer">
+        <a href="pages/more-info.html#legal">Review clinical-use information</a>
+      </footer>
+    </main>
+
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="active" aria-current="page" href="index.html">
+        <img src="icons/home-icon.svg" alt="">
+        <p>Start An Exam</p>
       </a>
       <a href="pages/nihss-cards.html">
-        <img src="icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
-        <!--<p><b>CARDS</b></p>-->
+        <img src="icons/cards-empty-icon.svg" alt="">
+        <p>NIHSS Cards</p>
       </a>
       <a href="./pages/Saved-Scores.html">
-        <img src="icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
-        <!--<p><b>RECENT SCORES</b></p>-->
+        <img src="icons/report-results-icon.svg" alt="">
+        <p>My Saved Scores</p>
       </a>
       <a href="./pages/more-info.html">
-        <img src="icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
-        <!--<p><b>MORE</b></p>-->
+        <img src="icons/ellipsis-more-icon.svg" alt="">
+        <p>More</p>
       </a>
-    </div>
+    </nav>
     <script src="./src/popup.js"></script>
     <script src="./src/audio-manager.js"></script>
     <script type="module" src="./src/main.js"></script>

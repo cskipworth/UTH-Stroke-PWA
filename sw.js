@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'uth-stroke-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v26`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

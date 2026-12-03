@@ -28,13 +28,24 @@
       <p>To test locally run a simple HTTP server and open <a href="http://localhost:8080">http://localhost:8080</a>.</p>
     </main>
 
-    <div class="navbar">
-      <a class="active" href="#home">Home</a>
-      <a href="exams.html">Start An Exam</a>
-      <a href="#cards">NIHSS Cards</a>
-      <a href="#scores">My Saved Scores</a>
-      <a href="#about">About</a>
-    </div>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="active" aria-current="page" href="index.html">
+        <img src="icons/home-icon.svg" alt="">
+        <p>Start An Exam</p>
+      </a>
+      <a href="pages/nihss-cards.html">
+        <img src="icons/cards-empty-icon.svg" alt="">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="pages/Saved-Scores.html">
+        <img src="icons/report-results-icon.svg" alt="">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="pages/more-info.html">
+        <img src="icons/ellipsis-more-icon.svg" alt="">
+        <p>More</p>
+      </a>
+    </nav>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
