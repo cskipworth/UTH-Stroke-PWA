@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+
+    <title>UTH Neuro Translation Tool</title>
+    <link rel="stylesheet" href="../../home.css">
+    <link rel="manifest" href="../../manifest.json" />
+    <link rel="icon" href="../../icons/icon.svg" />
+  </head>
+
+  <body>
+    <div class="title-prompt">
+      <h1>
+        <a href="#" onclick="history.back(); return false;"><img class="small-badge" src="../../icons/go-back-arrow.svg" alt="go back arrow" /></a>
+        NIHSS Cards - English Phrases</h1>
+    </div>
+
+    <div class="page-contents-card">
+      <section class="nihss-card-deck" aria-label="English phrase cards">
+        <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
+          <span aria-hidden="true">&#8592;</span>
+        </button>
+        <div class="nihss-card-phrases" aria-live="polite">
+          <p>You know how</p>
+          <p>Down to earth</p>
+          <p>I got home from work</p>
+          <p>Near the table in the dining room</p>
+          <p>They heard him speak on the radio</p>
+        </div>
+        <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+        <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+      </section>
+      <!-- <audio controls>
+        <source src="../../audio/ENG/NIHSS/English-NIHSS-9c.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio> -->
+    </div>
+
+    <div class="navbar">
+      <a class="active" href="../../index.html">
+        <img src="../../icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
+        <p>Start An Exam</p>
+      </a>
+      <a href="../nihss-cards.html">
+        <img src="../../icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="../Saved-Scores.html">
+        <img src="../../icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="../more-info.html">
+        <img src="../../icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
+        <p>More</p>
+      </a>
+    </div>
+    <script src="../../src/audio-manager.js"></script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="../../src/nihss-card-deck.js"></script>
+  </body>
+</html>

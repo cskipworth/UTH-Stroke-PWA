@@ -41,4 +41,27 @@ function handleSwipe() {
   }
 }
 
+// Rotate NIHSS card images without affecting the original image file.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-nihss-rotate]');
+  if (!button) return;
+
+  const cardContainer = button.closest('.page-contents-card');
+  const image = cardContainer?.querySelector('.nihss-card-image');
+  if (!image) return;
+
+  const currentRotation = Number(image.dataset.rotation || 0);
+  const nextRotation = (currentRotation + 90) % 360;
+  image.dataset.rotation = String(nextRotation);
+  image.style.transform = `rotate(${nextRotation}deg)`;
+  image.style.maxWidth = nextRotation === 90 || nextRotation === 270 ? '75vh' : '';
+  if (nextRotation === 90 || nextRotation === 270) {
+    const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
+    image.style.marginBlock = `${extraVerticalSpace}px`;
+  } else {
+    image.style.marginBlock = '';
+  }
+  button.setAttribute('aria-label', `Rotate card image 90 degrees clockwise. Current rotation: ${nextRotation} degrees`);
+});
+
 document.addEventListener('DOMContentLoaded', seedSampleExamData);

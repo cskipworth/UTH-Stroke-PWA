@@ -1799,3 +1799,28 @@ label.popover-btn img {
         margin: 1.25rem auto;
     }
 }
+
+.nihss-card-rotate-btn {
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #3367D6;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nihss-card-rotate-btn:hover {
+    background: #274fa8;
+}
+
+.nihss-card-rotate-btn:focus-visible {
+    outline: 3px solid #1c1c1c;
+    outline-offset: 3px;
+}
+
+.page-contents-card .nihss-card-image {
+    transition: transform 180ms ease;
+}

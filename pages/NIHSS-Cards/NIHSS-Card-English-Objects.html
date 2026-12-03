@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+
+    <title>UTH Neuro Translation Tool</title>
+    <link rel="stylesheet" href="../../home.css">
+    <link rel="manifest" href="../../manifest.json" />
+    <link rel="icon" href="../../icons/icon.svg" />
+  </head>
+
+  <body>
+    <div class="title-prompt">
+      <h1>
+        <a href="#" onclick="history.back(); return false;"><img class="small-badge" src="../../icons/go-back-arrow.svg" alt="go back arrow" /></a>
+        NIHSS Cards - English Objects
+      </h1>
+    </div>
+
+    <div class="page-contents-card">
+      <img class="nihss-card-image portrait" src="../../images/Cards/2024-NIHSS-Card-Objects.png" alt="NIHSS English Objects Card">
+      <button class="nihss-card-rotate-btn" type="button" data-nihss-rotate aria-label="Rotate card image 90 degrees clockwise">
+        Rotate
+      </button>
+      <!-- <audio controls>
+        <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio> -->
+      <p>E. Name the items in this picture.</p>
+      <!-- <audio controls>
+        <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio> -->
+      <p>E: What is this? What is this? What is this? What is this? What is this?</p>
+      <!-- <audio controls>
+        <source src="../../audio/ENG/NIHSS/English-NIHSS-9b-option3.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio> -->
+      <p>E: Point to the bucket. Point to the bicycle. Point to the cloud. Point to the traffic light. Point to the leaf. Point to the mouse. Point to the bridge.</p>
+    </div>
+
+    <div class="navbar">
+      <a href="../../index.html">
+        <img src="../../icons/home-icon.svg" alt="Home icon" style="width:50px; height:50px;">
+        <p>Start An Exam</p>
+      </a>
+      <a class="active" href="../nihss-cards.html">
+        <img src="../../icons/cards-empty-icon.svg" alt="Cards icon" style="width:50px; height:50px;">
+        <p>NIHSS Cards</p>
+      </a>
+      <a href="../Saved-Scores.html">
+        <img src="../../icons/report-results-icon.svg" alt="My Results icon" style="width:50px; height:50px;">
+        <p>My Saved Scores</p>
+      </a>
+      <a href="../more-info.html">
+        <img src="../../icons/ellipsis-more-icon.svg" alt="Info icon" style="width:50px; height:50px;">
+        <p>More</p>
+      </a>
+    </div>
+    <script src="../../src/audio-manager.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
