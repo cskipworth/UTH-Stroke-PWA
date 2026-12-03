@@ -43,6 +43,7 @@ function handleSwipe() {
 
 // Rotate NIHSS card images without affecting the original image file.
 document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
   const button = event.target.closest('[data-nihss-rotate]');
   if (!button) return;
 
@@ -52,10 +53,11 @@ document.addEventListener('click', (event) => {
 
   const currentRotation = Number(image.dataset.rotation || 0);
   const nextRotation = (currentRotation + 90) % 360;
+  const isSideways = nextRotation === 90 || nextRotation === 270;
   image.dataset.rotation = String(nextRotation);
+  image.classList.toggle('is-rotated', isSideways);
   image.style.transform = `rotate(${nextRotation}deg)`;
-  image.style.maxWidth = nextRotation === 90 || nextRotation === 270 ? '75vh' : '';
-  if (nextRotation === 90 || nextRotation === 270) {
+  if (isSideways) {
     const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
     image.style.marginBlock = `${extraVerticalSpace}px`;
   } else {

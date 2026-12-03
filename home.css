@@ -1801,7 +1801,13 @@ label.popover-btn img {
 }
 
 .nihss-card-rotate-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
+    min-width: 6rem;
     padding: 0.65rem 1.25rem;
     border: 0;
     border-radius: 0.5rem;
@@ -1809,7 +1815,12 @@ label.popover-btn img {
     color: #fff;
     font: inherit;
     font-weight: 700;
+    line-height: 1;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 1;
 }
 
 .nihss-card-rotate-btn:hover {
@@ -1823,4 +1834,15 @@ label.popover-btn img {
 
 .page-contents-card .nihss-card-image {
     transition: transform 180ms ease;
+}
+
+.page-contents-card .nihss-card-image.is-rotated {
+    max-width: 75vh;
+}
+
+@media only screen and (max-width: 48rem) {
+    .page-contents-card .nihss-card-image.is-rotated {
+        max-width: min(75vh, calc(100vh - 18rem));
+        max-width: min(75dvh, calc(100dvh - 18rem));
+    }
 }
