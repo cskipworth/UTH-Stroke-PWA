@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
     <meta name="theme-color" content="#3367D6" />
 
-    <title>UTH Neuro Translation Tool</title>
+    <title>Spanish NIHSS Cards | UTH Neuro Translation Tool</title>
     <link rel="stylesheet" href="../../home.css">
     <link rel="manifest" href="../../manifest.json" />
     <link rel="icon" href="../../icons/icon.svg" />
@@ -19,26 +19,19 @@
       </h1>
     </div>
 
-    <div class="page-contents">
-      <div>
-        <a href="./NIHSS-Card-Spanish-Scene.html">Scenes</a> <!-- LANG-ScenesCards -->
-        <a href="./NIHSS-Card-Spanish-Objects.html">Objects</a> <!-- LANG-ObjectsCards -->
-        <a href="./NIHSS-Card-Spanish-Phrases.html">Phrases</a> <!-- LANG-PhrasesCards -->
-        <a href="./NIHSS-Card-Spanish-Words.html">Words</a> <!-- LANG-WordsCards -->
+    <main class="nihss-card-picker">
+      <section class="nihss-card-picker-intro" aria-labelledby="nihss-card-picker-title">
+        <h2 id="nihss-card-picker-title">Choose a deck</h2>
+        <p>Pick the activity that matches this step of the exam. All prompts are in Spanish with English translations.</p>
+      </section>
+
+      <div class="nihss-card-category-list">
+        <a class="nihss-card-category" href="./NIHSS-Card-Spanish-Scene.html"><span class="nihss-card-category-name">Scenes</span><span class="nihss-card-category-copy">Ask the patient to describe a picture.</span><span class="nihss-card-category-arrow" aria-hidden="true">&#8594;</span></a> <!-- LANG-ScenesCards -->
+        <a class="nihss-card-category" href="./NIHSS-Card-Spanish-Objects.html"><span class="nihss-card-category-name">Objects</span><span class="nihss-card-category-copy">Ask the patient to name pictured objects.</span><span class="nihss-card-category-arrow" aria-hidden="true">&#8594;</span></a> <!-- LANG-ObjectsCards -->
+        <a class="nihss-card-category" href="./NIHSS-Card-Spanish-Phrases.html"><span class="nihss-card-category-name">Phrases</span><span class="nihss-card-category-copy">Ask the patient to read or repeat a phrase.</span><span class="nihss-card-category-arrow" aria-hidden="true">&#8594;</span></a> <!-- LANG-PhrasesCards -->
+        <a class="nihss-card-category" href="./NIHSS-Card-Spanish-Words.html"><span class="nihss-card-category-name">Words</span><span class="nihss-card-category-copy">Ask the patient to read or repeat individual words.</span><span class="nihss-card-category-arrow" aria-hidden="true">&#8594;</span></a> <!-- LANG-WordsCards -->
       </div>
-    </div>
-
-    <div class="title-prompt">
-      <h2>View More Exam Resources</h2>
-    </div>
-
-    <div class="page-contents">
-      <div>
-        <a href="../../index.html">Start an Exam</a>
-        <a href="../more-info.html">tPA / TNK Dosing & More</a>
-      </div>
-
-    </div>
+    </main>
 
     <div class="navbar">
       <a href="../../index.html">
