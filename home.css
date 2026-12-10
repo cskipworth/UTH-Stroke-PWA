@@ -298,7 +298,7 @@ header {
    ======================================== */
 
 :root {
-    --sidebar-width: 10rem;
+    --sidebar-width: 8rem;
     --sidebar-content-gap: 1.5rem;
     --sidebar-top: 3.75rem;
     --bottom-nav-height: var(--nav-bar-height);
