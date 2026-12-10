@@ -20,9 +20,6 @@
 
     <div class="page-contents-card">
       <section class="nihss-card-deck" aria-label="English word cards">
-        <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
-          <span aria-hidden="true">&#8592;</span>
-        </button>
         <div class="nihss-card-phrases" aria-live="polite">
           <p>MAMA</p>
           <p>TIP-TOP</p>
@@ -31,10 +28,15 @@
           <p>HUCKLEBERRY</p>
           <p>BASEBALL PLAYER</p>
         </div>
-        <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
-          <span aria-hidden="true">&#8594;</span>
-        </button>
-        <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+        <div class="nihss-card-deck-controls">
+          <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
+            <span aria-hidden="true">&#8592;</span>
+          </button>
+          <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+          <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
       </section>
       <!-- <audio controls>
         <source src="../../audio/ENG/NIHSS/English-NIHSS-10-option1.mp3" title="NIHSS 10" type="audio/mpeg">

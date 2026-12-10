@@ -1,5 +1,35 @@
 import { seedSampleExamData } from './sample-seed.js';
 
+const appFontSizeStorageKey = 'appBaseFontSize';
+const availableAppFontSizes = ['12', '14', '16', '18', '20', '22', '24'];
+let appFontSize = '16';
+
+try {
+  const savedFontSize = localStorage.getItem(appFontSizeStorageKey);
+  if (availableAppFontSizes.includes(savedFontSize)) appFontSize = savedFontSize;
+} catch {
+  // Keep the default size if browser storage is unavailable.
+}
+
+document.documentElement.style.setProperty('--app-base-font-size', `${appFontSize}px`);
+
+const appFontSizeSelect = document.getElementById('app-font-size');
+if (appFontSizeSelect) {
+  appFontSizeSelect.value = appFontSize;
+  appFontSizeSelect.addEventListener('change', () => {
+    const selectedFontSize = appFontSizeSelect.value;
+    if (!availableAppFontSizes.includes(selectedFontSize)) return;
+
+    appFontSize = selectedFontSize;
+    document.documentElement.style.setProperty('--app-base-font-size', `${appFontSize}px`);
+    try {
+      localStorage.setItem(appFontSizeStorageKey, appFontSize);
+    } catch {
+      // Apply the setting for this page even if it cannot be saved.
+    }
+  });
+}
+
 // Keep the fixed navbar outside the scroll container so the scrollbar stops at its top edge.
 const fixedNavbar = document.querySelector('.navbar');
 if (fixedNavbar) {

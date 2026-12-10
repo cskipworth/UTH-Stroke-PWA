@@ -20,9 +20,6 @@
 
     <div class="page-contents-card">
       <section class="nihss-card-deck" aria-label="Spanish phrase cards">
-        <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
-          <span aria-hidden="true">&#8592;</span>
-        </button>
         <div class="nihss-card-phrases" aria-live="polite">
           <p>Usted sabe cómo</p>
           <p>Con los pies sobre la tierra</p>
@@ -30,10 +27,15 @@
           <p>Cerca de la mesa en el comedor</p>
           <p>Anoche lo escucharon hablar en la radio</p>
         </div>
-        <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
-          <span aria-hidden="true">&#8594;</span>
-        </button>
-        <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+        <div class="nihss-card-deck-controls">
+          <button class="nihss-card-deck-button" type="button" data-card-direction="previous" aria-label="Previous card">
+            <span aria-hidden="true">&#8592;</span>
+          </button>
+          <p class="nihss-card-deck-status" role="status" aria-live="polite"></p>
+          <button class="nihss-card-deck-button" type="button" data-card-direction="next" aria-label="Next card">
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
       </section>
       <audio controls>
         <source src="../../audio/SPA/NIHSS/Spanish-NIHSS-9c.mp3" type="audio/mpeg">
