@@ -33,41 +33,213 @@
       </div>
     </section>
 
-    <div class="title-prompt">
-        <h3>tPA / TNK Indications & Contraindications</h3>
-    </div>
-
-    <br>
-    <br>
-
     <div class="page-contents-more-info">
-      <div class="section">
-        <a href="https://www.ahajournals.org/doi/10.1161/STR.0000000000000513" target="_blank">
-            AHA/ASA 2026 Guidelines
-        </a>
-        <a href="https://eso-stroke.org/guidelines/eso-guideline-directory/" target="_blank">
-            ESO 2021 Guidelines
-        </a>
-      </div>
-      
-      <div class="title-prompt">
-        <h3>tPA / TNK Dosing</h3>
-      </div>
-        
+      <section class="info-section" aria-labelledby="ivt-dosing-title">
+        <h2 id="ivt-dosing-title">IVT Dosing</h2>
+        <div class="info-section-content">
+          <h3>IVT Contraindications and Clinical Considerations</h3>
 
-      <div class="section">
-        <h3>Alteplase (Recombinant Tissue Plasminogen Activator) Dosing</h3>
-        <div class="dosing-info">
-          <p><strong>Total dose:</strong> 0.9 mg/kg split into a bolus dose and infusion dose over 60 minutes.</p>
-          <p><strong>Bolus dose:</strong> 10% of the 0.9 mg/kg treatment dose</p>
-          <p><strong>Infusion dose:</strong> 90% of the 0.9 mg/kg treatment dose delivered over 60 minutes</p>
-        </div>
-        
-        <a href="https://www.activase.com/ais/dosing-and-administration/dosing.html" target="_blank">
+          <h4>Absolute Contraindications</h4>
+          <div class="ivt-table-scroll" role="region" aria-label="Absolute contraindications table" tabindex="0">
+            <table class="ivt-contraindications-table">
+              <thead>
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Recommendation / clinical considerations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">CT with extensive hypodensity</th>
+                  <td>IV thrombolysis should not be administered to patients whose brain imaging exhibits extensive regions of clear hypodensity that appear to be responsible for the clinical symptoms of stroke. Clear hypodensity is when the degree of hypodensity is greater than the density of contralateral unaffected white matter.</td>
+                </tr>
+                <tr>
+                  <th scope="row">CT with hemorrhage</th>
+                  <td>IV thrombolysis should not be administered to patients whose CT brain imaging reveals an acute intracranial hemorrhage.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Moderate to severe traumatic brain injury &lt;14 days</th>
+                  <td>IV thrombolysis is likely contraindicated in AIS patients with recent moderate to severe traumatic brain injury (within 14 days) that incurred &gt;30 minutes of unconsciousness and Glasgow Coma Scale of &lt;13 OR evidence of hemorrhage, contusion, or skull fracture on neuroimaging.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Neurosurgery &lt;14 days</th>
+                  <td>For patients with AIS and a history of intracranial/spinal surgery within 14 days, IV thrombolysis is potentially harmful and should not be administered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Acute spinal cord injury within 3 months</th>
+                  <td>IV thrombolysis is likely contraindicated in AIS patients with spinal cord injury within 3 months.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Intra-axial neoplasm</th>
+                  <td>For patients with AIS who harbor an intra-axial intracranial neoplasm, treatment with IV thrombolysis is potentially harmful and should not be administered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Infective endocarditis</th>
+                  <td>For patients with AIS and symptoms consistent with infective endocarditis, treatment with IV thrombolysis should not be administered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Severe coagulopathy or thrombocytopenia</th>
+                  <td>The safety and efficacy of IV thrombolysis for AIS in patients with platelets &lt;100,000/mm3, INR &gt;1.7, aPTT &gt;40s, or PT &gt;15s is unknown, though this may substantially increase risk of harm and IV thrombolysis should not be administered. In patients without recent use of warfarin or heparin, treatment with IV thrombolysis can be initiated before availability of coagulation test results but should be discontinued if INR &gt;1.7, PT, or PTT is abnormal by local laboratory standards.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aortic arch dissection</th>
+                  <td>For patients with AIS and known or suspected aortic arch dissection, treatment with IV thrombolysis is potentially harmful and should not be administered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Amyloid-related imaging abnormalities (ARIA)</th>
+                  <td>The risk of thrombolysis-related ICH in patients on amyloid immunotherapy or with ARIA is unknown, and IV thrombolysis should be avoided in such patients.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Relative Contraindications</h4>
+          <div class="ivt-table-scroll" role="region" aria-label="Relative contraindications table" tabindex="0">
+            <table class="ivt-contraindications-table">
+              <thead>
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Recommendation / clinical considerations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Pre-existing disability</th>
+                  <td>The benefits vs risks of offering IV thrombolysis in patients with pre-existing disability and/or frailty remain uncertain. Treatment should be determined on an individual basis.</td>
+                </tr>
+                <tr>
+                  <th scope="row">DOAC exposure</th>
+                  <td>In patients with disabling symptoms and recent DOAC exposure (&lt;48 hours) who are within the window for alteplase/tenecteplase, the safety of IV thrombolysis is unknown. Emerging but limited observational data suggest IV thrombolysis may be considered after a thorough benefit vs risk analysis on an individual basis. Benefit vs risk assessments should include considering the timing of the last DOAC administration, renal function, stroke severity, and availability of endovascular thrombectomy as well as availability of DOAC reversal agents and DOAC-specific anti-factor Xa/thrombin time assays, acknowledging the potential for delay in thrombolysis and potential increased thrombotic risk. All aspects of DOAC management (timing, reversal agent use, assay results) should be recorded carefully to facilitate ongoing safety analyses. Definitive clinical trials are needed to establish the safety of IV thrombolysis in DOAC patients.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ischemic stroke within 3 months</th>
+                  <td>Use of IV thrombolysis in patients presenting with AIS who have had a prior ischemic stroke within 3 months may be at increased risk of intracranial hemorrhage. Potential increased risk as a result of the timing and size of the stroke should be weighed against the benefits of offering IV thrombolysis in an individualized manner in such patients.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Prior ICH</th>
+                  <td>IV thrombolysis administration in patients who have a history of ICH may increase the risk of symptomatic hemorrhage. Patients with known amyloid angiopathy may be considered as having higher risk than patients with ICH due to modifiable conditions (e.g. HTN, coagulopathy). IV thrombolysis may have greater treatment benefit than risk in these latter patients. Treatment should be determined on an individual basis.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Recent major non-CNS trauma within 14 days</th>
+                  <td>Patients with recent major trauma within 14 days of their AIS may be at increased risk of harm and serious systemic hemorrhage requiring transfusion from IV thrombolysis. Individual consideration of risk vs benefit, involved areas, and consultation with surgical experts are appropriate.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Recent major non-CNS surgery within 10 days</th>
+                  <td>Patients with recent major surgery within 10 days of AIS may be at increased risk of harm from IV thrombolysis. Individual consideration of risk vs benefit, surgical area, and consultation with surgical experts are appropriate.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Recent GI/GU bleeding within 21 days</th>
+                  <td>Patients with recent GI or GU bleeding within 21 days of their AIS may be at increased risk of harm from IV thrombolysis. Individual consideration of risk vs benefit and consultation with GI or GU experts to determine if the GI/GU bleeding has been treated and risk modified/reduced is recommended.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Intracranial arterial dissection</th>
+                  <td>The safety of IV thrombolysis in patients with AIS due to intracranial arterial dissection is unknown.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Intracranial vascular malformations</th>
+                  <td>The safety of IV thrombolysis for patients presenting with AIS who are known to harbor an unruptured and untreated intracranial vascular malformation is unknown.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Recent STEMI within 3 months</th>
+                  <td>Patients with recent STEMI may be at risk for increased harm from IVT. For patients with history of STEMI within 3 months, individual consideration of risk and benefit should be determined in conjunction with an emergent cardiology consultation. For patients with very recent STEMI (previous several days), the risk of hemopericardium should be considered relative to potential benefit. For patients presenting with concurrent AIS and acute STEMI, treatment with IV thrombolysis should be at a dose appropriate for cerebral ischemia and in conjunction with emergent cardiology consultation. Consideration of timing, type and severity of STEMI to determine the risk vs benefit is warranted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Acute pericarditis</th>
+                  <td>IV thrombolysis for patients with major AIS likely to produce severe disability and acute pericarditis may be reasonable in individual cases. Emergent cardiologic consultation is warranted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Left atrial or ventricular thrombus</th>
+                  <td>IV thrombolysis for patients with known left atrial or ventricular thrombus presenting with major AIS likely to produce severe disability may be reasonable in individual cases. Emergent cardiologic consultation is warranted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Systemic active malignancy</th>
+                  <td>The safety of IV thrombolysis in patients with systemic active malignancy is unknown. Emergent consultation with oncology to assess risk/benefit is warranted. Consideration of type, stage, and active complications of cancer to determine the risk vs benefit is warranted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pregnancy and post-partum period</th>
+                  <td>IV thrombolysis may be considered in pregnancy and post-partum period when the benefits of treating moderate or severe stroke outweigh the anticipated risk of uterine bleeding. Emergent obstetrical consultation is warranted.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dural puncture within 7 days</th>
+                  <td>IV thrombolysis for patients with AIS post-dural puncture may be considered in individual cases, even in instances when they may have undergone a lumbar dural puncture in the preceding 7 days.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Arterial puncture within 7 days</th>
+                  <td>The safety of IV thrombolysis in patients with AIS who have had an arterial puncture of a noncompressible blood vessel (e.g., subclavian artery line) in the 7 days preceding the stroke symptoms is unknown.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Moderate to severe traumatic brain injury ≥14 days to 3 months</th>
+                  <td>IV thrombolysis may be considered in AIS patients with recent moderate to severe traumatic brain injury (between 14 days and 3 months). Careful consideration should be made based on the type and severity of traumatic injury and in consultation with neurosurgical and neurocritical care team members.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Neurosurgery ≥14 days to 3 months</th>
+                  <td>For patients with AIS and a history of intracranial/spinal surgery between 14 days and 3 months, IV thrombolysis may be considered on an individual basis. Consultation with neurosurgical team members is recommended.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Conditions in Which Benefits of IV Thrombolysis Generally Are Greater Than Risks of Bleeding</h4>
+          <div class="ivt-table-scroll" role="region" aria-label="Conditions where benefits generally outweigh bleeding risks table" tabindex="0">
+            <table class="ivt-contraindications-table">
+              <thead>
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Recommendation / clinical considerations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Extracranial cervical dissections</th>
+                  <td>IV thrombolysis in AIS known or suspected to be associated with extracranial cervical arterial dissection is reasonably safe within 4.5 h and probably recommended.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Extra-axial intracranial neoplasms</th>
+                  <td>The risk of harm of IV thrombolysis in patients with AIS and extra-axial intracranial neoplasm is likely low. Benefit likely outweighs risk in this population and IV thrombolysis should be considered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Angiographic procedural stroke</th>
+                  <td>IV thrombolysis in patients with AIS during or immediately post-angiography should be considered as benefit likely outweighs risk in this population.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Unruptured intracranial aneurysm</th>
+                  <td>The risk of harm of IV thrombolysis in patients with AIS and unruptured intracranial aneurysm is likely low. Benefit likely outweighs risk in this population and treatment with IV thrombolysis should be considered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">History of GI/GU bleeding</th>
+                  <td>IV thrombolysis in AIS patients with previous remote history of GI or GU bleeding that is stable may be candidates for IV thrombolysis. Consideration of benefit and risk on an individual basis in conjunction with GI or GU consultation is appropriate.</td>
+                </tr>
+                <tr>
+                  <th scope="row">History of MI</th>
+                  <td>IV thrombolysis in AIS patients with remote history of MI probably has greater benefit than risk.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Recreational drug use</th>
+                  <td>IV thrombolysis in AIS patients with known recreational drug use probably has greater benefit than risk in most patients and should be considered.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Uncertainty of stroke diagnosis / stroke mimics</th>
+                  <td>When uncertain if a patient is presenting with symptoms due to stroke vs a stroke mimic, unless there are absolute contraindications, the risk of harm with IV thrombolysis is low. The benefit of IV thrombolysis likely outweighs risk in these patients.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Moya-Moya</th>
+                  <td>IV thrombolysis in AIS patients with Moya-Moya disease does not appear to have an increased risk of ICH and likely provides benefit that outweighs risk.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Alteplase (Recombinant Tissue Plasminogen Activator) Dosing</h3>
+          <div class="dosing-info">
+            <p><strong>Total dose:</strong> 0.9 mg/kg split into a bolus dose and infusion dose over 60 minutes.</p>
+            <p><strong>Bolus dose:</strong> 10% of the 0.9 mg/kg treatment dose</p>
+            <p><strong>Infusion dose:</strong> 90% of the 0.9 mg/kg treatment dose delivered over 60 minutes</p>
+          </div>
+
+          <a href="https://www.activase.com/ais/dosing-and-administration/dosing.html" target="_blank" rel="noopener noreferrer">
             Alteplase (Activase) Dosing and Administration
-        </a>
+          </a>
 
-        <div class="section">
           <h3>Tenecteplase Dosing</h3>
           <table>
             <thead>
@@ -105,13 +277,24 @@
               </tr>
             </tbody>
           </table>
+
+          <a href="https://www.tnkase.com/acute-ischemic-stroke/dosing-and-administration/recommended-dose.html" target="_blank" rel="noopener noreferrer">
+            Tenecteplase (TNKase) Dosing and Administration
+          </a>
         </div>
+      </section>
 
-        <a href="https://www.tnkase.com/acute-ischemic-stroke/dosing-and-administration/recommended-dose.html" target="_blank">
-          Tenecteplase (TNKase) Dosing and Administration
-        </a>
-
-      </div>
+      <section class="info-section" aria-labelledby="stroke-guidelines-title">
+        <h2 id="stroke-guidelines-title">Stroke Guidelines</h2>
+        <div class="info-section-content guidelines-links">
+          <a href="https://www.ahajournals.org/doi/10.1161/STR.0000000000000513" target="_blank" rel="noopener noreferrer">
+            AHA/ASA 2026 Guidelines
+          </a>
+          <a href="https://eso-stroke.org/guidelines/eso-guideline-directory/" target="_blank" rel="noopener noreferrer">
+            ESO 2021 Guidelines
+          </a>
+        </div>
+      </section>
 
       <div class="title-prompt">
         <h3 id="legal">Legal</h3>
