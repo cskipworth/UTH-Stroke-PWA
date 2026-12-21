@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,orientation=portrait" />
+    <meta name="theme-color" content="#3367D6" />
+    <title>Alteplase &amp; Tenecteplase Dosing - Neurotranslation Tool</title>
+    <script>try { const size = localStorage.getItem('appBaseFontSize'); if (['12', '14', '16', '18', '20', '22', '24'].includes(size)) document.documentElement.style.setProperty('--app-base-font-size', `${size}px`); } catch {}</script>
+    <link rel="stylesheet" href="../home.css">
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../icons/icon.svg" />
+  </head>
+  <body>
+    <div class="title-prompt"><h1>Alteplase &amp; Tenecteplase Dosing</h1></div>
+    <main class="page-contents-more-info">
+      <section class="info-section" aria-labelledby="ivt-dosing-title">
+        <h2 id="ivt-dosing-title">IVT Dosing</h2>
+        <div class="info-section-content">
+          <h3>Alteplase (Recombinant Tissue Plasminogen Activator) Dosing</h3>
+          <div class="dosing-info">
+            <p><strong>Total dose:</strong> 0.9 mg/kg split into a bolus dose and infusion dose over 60 minutes.</p>
+            <p><strong>Bolus dose:</strong> 10% of the 0.9 mg/kg treatment dose</p>
+            <p><strong>Infusion dose:</strong> 90% of the 0.9 mg/kg treatment dose delivered over 60 minutes</p>
+          </div>
+          <a href="https://www.activase.com/ais/dosing-and-administration/dosing.html" target="_blank" rel="noopener noreferrer">Alteplase (Activase) Dosing and Administration</a>
+          <h3>Tenecteplase Dosing</h3>
+          <table>
+            <thead><tr><th scope="col">Patient weight (kg)</th><th scope="col">TNKase (mg)</th><th scope="col">Volume TNKase to be administered (mL)</th></tr></thead>
+            <tbody>
+              <tr><td>&lt;60 kg</td><td>15 mg</td><td>3 mL</td></tr>
+              <tr><td>≥60 to &lt;70 kg</td><td>17.5 mg</td><td>3.5 mL</td></tr>
+              <tr><td>≥70 to &lt;80 kg</td><td>20 mg</td><td>4 mL</td></tr>
+              <tr><td>≥80 to &lt;90 kg</td><td>22.5 mg</td><td>4.5 mL</td></tr>
+              <tr><td>≥90 kg</td><td>25 mg</td><td>5 mL</td></tr>
+            </tbody>
+          </table>
+          <a href="https://www.tnkase.com/acute-ischemic-stroke/dosing-and-administration/recommended-dose.html" target="_blank" rel="noopener noreferrer">Tenecteplase (TNKase) Dosing and Administration</a>
+        </div>
+      </section>
+      <a class="page-back-link" href="./more-info.html">← Back to More Info</a>
+    </main>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="../index.html"><img src="../icons/home-icon.svg" alt=""><p>Start An Exam</p></a>
+      <a href="./nihss-cards.html"><img src="../icons/cards-empty-icon.svg" alt=""><p>NIHSS Cards</p></a>
+      <a href="./Saved-Scores.html"><img src="../icons/report-results-icon.svg" alt=""><p>My Saved Scores</p></a>
+      <a class="active" aria-current="page" href="./more-info.html"><img src="../icons/ellipsis-more-icon.svg" alt=""><p>More</p></a>
+    </nav>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

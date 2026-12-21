@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'uth-stroke-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v31`;
+const CACHE_NAME = `${CACHE_PREFIX}v39`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -35,21 +35,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first strategy for app shell
+  const requestUrl = new URL(event.request.url);
+  const isAppCode = /\.(?:html|css|m?js)$/i.test(requestUrl.pathname);
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        // Optionally cache new requests for same-origin GETs
+    (async () => {
+      const cached = await caches.match(event.request);
+      if (cached && !isAppCode) return cached;
+
+      try {
+        const resp = await fetch(event.request, isAppCode ? { cache: 'no-cache' } : undefined);
         if (resp && resp.status === 200 && event.request.method === 'GET' && new URL(event.request.url).origin === location.origin) {
           const respClone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, respClone));
         }
         return resp;
-      }).catch(() => {
+      } catch {
+        if (cached) return cached;
         // Fallback: serve index.html for navigation requests
         if (event.request.mode === 'navigate') return caches.match('/index.html');
-      });
-    })
+      }
+    })()
   );
 });

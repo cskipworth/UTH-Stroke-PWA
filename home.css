@@ -911,6 +911,7 @@ header {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    margin: 1.5rem auto 2rem;
     padding: 0 1rem 2rem;
 }
 
@@ -970,6 +971,54 @@ header {
     color: var(--color-primary-strong);
     font-size: 1rem;
     text-align: left;
+}
+
+.ivt-table-disclosure {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+}
+
+.ivt-table-disclosure > summary {
+    position: relative;
+    padding: 0.9rem 2.75rem 0.9rem 1rem;
+    border-radius: inherit;
+    color: var(--color-primary-strong);
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ivt-table-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ivt-table-disclosure > summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    color: var(--color-primary);
+    font-size: 1.35rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+.ivt-table-disclosure[open] > summary {
+    border-bottom: 1px solid var(--color-border);
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.ivt-table-disclosure[open] > summary::after {
+    content: "−";
+}
+
+.ivt-table-disclosure > .ivt-table-scroll {
+    width: calc(100% - 1rem);
+    margin: 0.5rem;
 }
 
 .info-section-content table {
@@ -2076,6 +2125,61 @@ label.popover-btn img {
     }
 }
 
+body.nihss-scene-card-page {
+    display: flex;
+    flex-direction: column;
+}
+
+body.nihss-scene-card-page .title-prompt {
+    flex: 0 0 auto;
+}
+
+body.nihss-scene-card-page .page-contents-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    gap: clamp(0.5rem, 1.5dvh, 1rem);
+    padding: clamp(0.5rem, 1.5dvh, 1rem) clamp(1rem, 3vw, 2rem);
+}
+
+.nihss-scene-card-page .nihss-card-image-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    container-type: size;
+}
+
+.nihss-scene-card-page .nihss-card-image {
+    width: auto;
+    height: auto;
+    max-width: 100cqw;
+    max-height: 100cqh;
+    object-fit: contain;
+}
+
+.nihss-scene-card-page .nihss-card-image.is-rotated {
+    max-width: 100cqh;
+    max-height: 100cqw;
+}
+
+.nihss-scene-card-page .nihss-card-rotate-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.nihss-scene-card-page .page-contents-card > p {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
 /* ========================================
    SHARED APP DESIGN SYSTEM
    ======================================== */
@@ -2757,6 +2861,76 @@ textarea {
 
 .exam-resource-section {
     margin-top: 1.75rem;
+}
+
+.more-info-menu-wrap {
+    width: min(calc(100% - 2rem), 48rem);
+    margin: 1.5rem auto 2rem;
+}
+
+.language-grid.more-info-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: clamp(0.65rem, 2vw, 1rem);
+}
+
+.more-info-menu .language-card {
+    min-height: 7rem;
+    padding: 0.9rem 1rem;
+    column-gap: 0.65rem;
+    aspect-ratio: auto;
+}
+
+.more-info-menu .language-card-name {
+    grid-row: 1;
+    align-self: center;
+    font-size: clamp(0.9rem, 2.6vw, 1.2rem);
+    overflow-wrap: anywhere;
+}
+
+.more-info-menu .language-card-arrow {
+    grid-row: 1;
+    align-self: center;
+}
+
+.page-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0.5rem 0 1.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.page-back-link:hover {
+    background: var(--color-primary-strong);
+    color: #fff;
+}
+
+.legal-info-section {
+    text-align: left;
+}
+
+.legal-info-section h2,
+.legal-info-section h3,
+.legal-info-section h4,
+.legal-info-section p,
+.legal-info-section ul {
+    text-align: left;
+}
+
+.legal-info-section h2:not(:first-child) {
+    margin-top: 2rem;
+}
+
+.legal-info-section h3 {
+    margin-top: 1.5rem;
+    color: var(--color-primary-strong);
 }
 
 /* Keep the corner radius consistent on all interactive button controls. */
