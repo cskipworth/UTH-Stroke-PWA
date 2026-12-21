@@ -256,6 +256,27 @@ header {
     position: relative;
 }
 
+.exam-details-close-btn {
+    position: sticky;
+    top: 0;
+    display: block;
+    margin-left: auto;
+    margin-top: -1.5rem;
+    margin-right: -1.5rem;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: #37547a;
+    cursor: pointer;
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 0.125rem;
+}
+
+.exam-details-close-btn:hover {
+    color: #1d3557;
+}
+
 .exam-nav-buttons {
     text-align: center;
     margin-top: 1.25rem;
