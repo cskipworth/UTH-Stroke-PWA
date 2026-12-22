@@ -121,18 +121,14 @@ document.addEventListener('click', (event) => {
   if (!image) return;
 
   const currentRotation = Number(image.dataset.rotation || 0);
-  const nextRotation = (currentRotation + 90) % 360;
-  const isSideways = nextRotation === 90 || nextRotation === 270;
+  const nextRotation = currentRotation === 90 ? 0 : 90;
+  const isSideways = nextRotation === 90;
   image.dataset.rotation = String(nextRotation);
   image.classList.toggle('is-rotated', isSideways);
   image.style.transform = `rotate(${nextRotation}deg)`;
-  if (isSideways) {
-    const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
-    image.style.marginBlock = `${extraVerticalSpace}px`;
-  } else {
-    image.style.marginBlock = '';
-  }
-  button.setAttribute('aria-label', `Rotate card image 90 degrees clockwise. Current rotation: ${nextRotation} degrees`);
+  const nativeIsPortrait = image.naturalHeight >= image.naturalWidth;
+  const currentIsPortrait = nativeIsPortrait !== isSideways;
+  button.setAttribute('aria-label', `Rotate card image to ${currentIsPortrait ? 'landscape' : 'portrait'}`);
 });
 
 document.addEventListener('DOMContentLoaded', seedSampleExamData);
