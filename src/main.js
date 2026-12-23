@@ -100,15 +100,15 @@ document.addEventListener('touchend', (e) => {
   handleSwipe();
 }, false);
 
-function fitRotatedSceneCardImage(image) {
-  const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
-  image.style.marginBlock = `${extraVerticalSpace}px`;
+function fitRotatedCardImage(image) {
+  const verticalSpaceAdjustment = (image.offsetWidth - image.offsetHeight) / 2;
+  image.style.marginBlock = `${verticalSpaceAdjustment}px`;
   image.style.transform = 'rotate(90deg)';
 }
 
 window.addEventListener('resize', () => {
-  document.querySelectorAll('.nihss-scene-card-page .nihss-card-image.is-rotated')
-    .forEach(fitRotatedSceneCardImage);
+  document.querySelectorAll('.nihss-card-image-page .nihss-card-image.is-rotated')
+    .forEach(fitRotatedCardImage);
 }, { passive: true });
 
 function handleSwipe() {
@@ -136,9 +136,9 @@ document.addEventListener('click', (event) => {
   const isSideways = nextRotation === 90;
   image.dataset.rotation = String(nextRotation);
   image.classList.toggle('is-rotated', isSideways);
-  if (image.closest('.nihss-scene-card-page')) {
+  if (image.closest('.nihss-card-image-page')) {
     if (isSideways) {
-      fitRotatedSceneCardImage(image);
+      fitRotatedCardImage(image);
     } else {
       image.style.transform = 'rotate(0deg)';
       image.style.marginBlock = '';
@@ -146,8 +146,8 @@ document.addEventListener('click', (event) => {
   } else {
     image.style.transform = `rotate(${nextRotation}deg)`;
     if (isSideways) {
-      const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
-      image.style.marginBlock = `${extraVerticalSpace}px`;
+      const verticalSpaceAdjustment = (image.offsetWidth - image.offsetHeight) / 2;
+      image.style.marginBlock = `${verticalSpaceAdjustment}px`;
     } else {
       image.style.marginBlock = '';
     }

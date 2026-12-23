@@ -2425,6 +2425,43 @@ label.popover-btn img {
     }
 }
 
+.nihss-card-image-page .nihss-card-image-stage {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-inline: 1rem;
+    box-sizing: border-box;
+    min-width: 0;
+    gap: 1rem;
+    container-type: inline-size;
+}
+
+.nihss-card-image-page .nihss-card-image {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 52rem);
+    max-height: 65vh;
+    max-height: 65dvh;
+    object-fit: contain;
+}
+
+.nihss-card-image-page .nihss-card-image.portrait {
+    max-width: min(100%, 32rem);
+}
+
+.nihss-card-image-page .nihss-card-image.is-rotated {
+    max-width: 65vh;
+    max-width: 65dvh;
+    max-height: 100cqw;
+}
+
+.nihss-card-image-page .nihss-card-rotate-btn {
+    align-self: center;
+}
+
 body.nihss-scene-card-page {
     display: flex;
     flex-direction: column;
@@ -2443,7 +2480,7 @@ body.nihss-scene-card-page .page-contents-card {
     padding: clamp(0.5rem, 1.5dvh, 1rem) clamp(1rem, 3vw, 2rem);
 }
 
-.nihss-scene-card-page .page-contents-card > div:has(> .nihss-card-image) {
+.nihss-scene-card-page .nihss-card-image-stage {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -2468,10 +2505,6 @@ body.nihss-scene-card-page .page-contents-card {
 .nihss-scene-card-page .nihss-card-image.is-rotated {
     max-width: calc(100cqh - 4rem);
     max-height: 100cqw;
-}
-
-.nihss-scene-card-page .nihss-card-rotate-btn {
-    align-self: center;
 }
 
 .nihss-scene-card-page .page-contents-card > p {
