@@ -44,7 +44,7 @@ audio {
 
 body {
     height: 100%;
-    margin: 0;
+    margin: 0 auto;
     padding: 0 0 10rem 0;
     width: 100%;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial;
@@ -1476,6 +1476,25 @@ label.popover-btn img {
     row-gap: 2rem;
 }
 
+.saved-scores-page .scores-table-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.saved-scores-page .scores-table-action .view-exam-btn,
+.saved-scores-page .scores-table-action .share-exam-btn {
+    display: inline-flex;
+    width: 5.5rem;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+}
+
 .scores-table-date {
     text-align: center;
     font-size: 0.9em;
@@ -2898,7 +2917,7 @@ textarea {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    margin: 0.5rem 0 1.5rem;
+    margin: 0.5rem 10rem 1.5rem;
     padding: 0.65rem 1rem;
     border-radius: var(--radius-control);
     background: var(--color-primary);
@@ -2939,4 +2958,86 @@ button[class],
 .page-buttons a,
 .missing-entry-link {
     border-radius: var(--radius-control);
+}
+
+/* Compact, left-aligned exam details on the results page. */
+.exam-results-page .page-contents-under-sticky {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0 auto 6rem;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.exam-results-page .exam-metadata-form {
+    display: flex;
+    width: min(100%, 37.5rem);
+    max-width: 37.5rem;
+    align-self: center;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    padding: clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.exam-results-page .metadata-field {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(8.5rem, 0.4fr) minmax(0, 1fr);
+    align-items: center;
+    justify-content: stretch;
+    gap: 0.65rem;
+    margin: 0;
+}
+
+.exam-results-page .metadata-field > :not(label) {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.exam-results-page .metadata-field .editable-field {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.6rem;
+}
+
+.exam-results-page .metadata-field .notes-input {
+    min-height: 4rem;
+}
+
+.exam-results-page .metadata-field .score-display {
+    width: fit-content;
+    justify-self: start;
+    gap: 0.35rem;
+}
+
+.exam-results-page #dateOfBirth {
+    width: 10.5rem;
+    max-width: 100%;
+}
+
+.exam-results-page #lastKnownWell {
+    width: 8rem;
+    max-width: 100%;
+}
+
+.exam-results-page #nihssScore {
+    width: 3.5rem;
+    max-width: 3.5rem;
+    padding-inline: 0.35rem;
+    text-align: center;
+}
+
+.exam-results-page .exam-answers-section {
+    width: min(100%, 37.5rem);
+    align-self: center;
+    margin: 0 auto;
+}
+
+.exam-results-page .exam-complete-container {
+    align-items: center;
 }
