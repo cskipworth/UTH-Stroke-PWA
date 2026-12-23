@@ -375,12 +375,14 @@
         sorted.forEach(exam => {
           html += `
             <tr>
-              <td class="scores-table-exam-name">${escapeHTML(formatExamName(exam.examName))}</td>
-              <td class="scores-table-score">${escapeHTML(exam.totalScore)}</td>
-              <td class="scores-table-date">${escapeHTML(formatDate(exam.completedAt))}</td>
+              <td class="scores-table-exam-name" data-label="Exam">${escapeHTML(formatExamName(exam.examName))}</td>
+              <td class="scores-table-score" data-label="Score">${escapeHTML(exam.totalScore)}</td>
+              <td class="scores-table-date" data-label="Date">${escapeHTML(formatDate(exam.completedAt))}</td>
               <td class="scores-table-action">
-                <button class="view-exam-btn" data-action="view" data-exam-id="${escapeHTML(exam.examID)}" type="button">View</button>
-                <button class="share-exam-btn" data-action="share" data-exam-id="${escapeHTML(exam.examID)}" type="button">Share</button>
+                <div class="scores-table-actions">
+                  <button class="view-exam-btn" data-action="view" data-exam-id="${escapeHTML(exam.examID)}" type="button">Details</button>
+                  <button class="share-exam-btn" data-action="share" data-exam-id="${escapeHTML(exam.examID)}" type="button">Share</button>
+                </div>
               </td>
             </tr>
           `;
