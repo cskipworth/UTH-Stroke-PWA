@@ -100,6 +100,17 @@ document.addEventListener('touchend', (e) => {
   handleSwipe();
 }, false);
 
+function fitRotatedSceneCardImage(image) {
+  const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
+  image.style.marginBlock = `${extraVerticalSpace}px`;
+  image.style.transform = 'rotate(90deg)';
+}
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.nihss-scene-card-page .nihss-card-image.is-rotated')
+    .forEach(fitRotatedSceneCardImage);
+}, { passive: true });
+
 function handleSwipe() {
   const swipeThreshold = 75; // minimum distance in pixels for a swipe
   const swipeDistance = touchStartX - touchEndX;
@@ -125,7 +136,22 @@ document.addEventListener('click', (event) => {
   const isSideways = nextRotation === 90;
   image.dataset.rotation = String(nextRotation);
   image.classList.toggle('is-rotated', isSideways);
-  image.style.transform = `rotate(${nextRotation}deg)`;
+  if (image.closest('.nihss-scene-card-page')) {
+    if (isSideways) {
+      fitRotatedSceneCardImage(image);
+    } else {
+      image.style.transform = 'rotate(0deg)';
+      image.style.marginBlock = '';
+    }
+  } else {
+    image.style.transform = `rotate(${nextRotation}deg)`;
+    if (isSideways) {
+      const extraVerticalSpace = Math.max(0, (image.offsetWidth - image.offsetHeight) / 2);
+      image.style.marginBlock = `${extraVerticalSpace}px`;
+    } else {
+      image.style.marginBlock = '';
+    }
+  }
   const nativeIsPortrait = image.naturalHeight >= image.naturalWidth;
   const currentIsPortrait = nativeIsPortrait !== isSideways;
   button.setAttribute('aria-label', `Rotate card image to ${currentIsPortrait ? 'landscape' : 'portrait'}`);
