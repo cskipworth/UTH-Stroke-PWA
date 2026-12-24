@@ -323,8 +323,8 @@ header {
    ======================================== */
 
 :root {
-    --sidebar-width: clamp(56px, 16vw, 176px);
-    --sidebar-content-gap: clamp(6px, 1.5vw, 24px);
+    --sidebar-width: clamp(48px, 12vw, 144px);
+    --sidebar-content-gap: clamp(4px, 1vw, 16px);
     --sidebar-top: 3.75rem;
     --bottom-nav-height: var(--nav-bar-height);
 }
@@ -335,7 +335,7 @@ header {
     bottom: var(--bottom-nav-height);
     left: 0;
     width: var(--sidebar-width);
-    padding: 1rem 0.75rem;
+    padding: 1rem 0.25rem;
     overflow-y: auto;
     overflow-x: hidden;
     background-color: #f7f9fc;
@@ -362,7 +362,7 @@ header {
     text-decoration: none;
     color: #333;
     font-weight: 500;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.25rem;
     white-space: normal;
     overflow-wrap: anywhere;
     border-left: 3px solid transparent;
@@ -399,7 +399,7 @@ header {
     }
 
     .sidebar a {
-        padding: 0.4rem 0.25rem;
+        padding: 0.4rem 0.15rem;
         font-size: clamp(10px, 2.8vw, 12px);
     }
 
