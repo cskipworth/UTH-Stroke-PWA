@@ -3210,15 +3210,14 @@ textarea {
 }
 
 .language-grid.more-info-menu {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
     gap: clamp(0.65rem, 2vw, 1rem);
 }
 
 .more-info-menu .language-card {
     min-height: 7rem;
-    padding: 0.9rem 1rem;
+    padding: 1.25rem 1rem;
     column-gap: 0.65rem;
     aspect-ratio: auto;
 }
@@ -3227,7 +3226,7 @@ textarea {
     grid-row: 1;
     align-self: center;
     min-width: 0;
-    font-size: clamp(0.75rem, 2.6vw, 1.2rem);
+    font-size: clamp(1.05rem, 2.8vw, 1.35rem);
     overflow-wrap: normal;
     word-break: normal;
     hyphens: none;
@@ -3236,12 +3235,6 @@ textarea {
 .more-info-menu .language-card-arrow {
     grid-row: 1;
     align-self: center;
-}
-
-@media (max-width: 38rem) {
-    .language-grid.more-info-menu {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 .page-back-link {
