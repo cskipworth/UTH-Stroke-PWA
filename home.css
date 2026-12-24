@@ -3440,6 +3440,40 @@ button[class],
     gap: 0.35rem;
 }
 
+.exam-results-page .metadata-control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+.exam-results-page .metadata-control-group[hidden],
+.exam-results-page .ivt-datetime-field[hidden] {
+    display: none;
+}
+
+.exam-results-page .ivt-thrombolysis-select {
+    width: 6rem;
+    max-width: 100%;
+}
+
+.exam-results-page .ivt-datetime-field {
+    width: min(100%, 15rem);
+    max-width: 100%;
+}
+
+.exam-results-page #aspects,
+.exam-results-page #pcAspects {
+    width: 7rem;
+    max-width: 100%;
+}
+
+.exam-results-page #tici {
+    width: 9rem;
+    max-width: 100%;
+}
+
 .exam-results-page #dateOfBirth {
     width: 10.5rem;
     max-width: 100%;
@@ -3465,4 +3499,30 @@ button[class],
 
 .exam-results-page .exam-complete-container {
     align-items: center;
+}
+
+@media (max-width: 38rem) {
+    .exam-results-page .metadata-field {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.3rem;
+    }
+
+    .exam-results-page .metadata-field > :not(label) {
+        grid-column: 1;
+    }
+
+    .exam-results-page .metadata-control-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .exam-results-page .ivt-thrombolysis-select,
+    .exam-results-page .ivt-datetime-field,
+    .exam-results-page #aspects,
+    .exam-results-page #pcAspects,
+    .exam-results-page #tici {
+        width: 100%;
+        max-width: 100%;
+    }
 }

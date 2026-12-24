@@ -59,6 +59,11 @@ function initScoreResultsPage() {
     nihssScore: currentExam.totalScore || 0,
     modifiedRankin: '',
     interval: '0 (No Symptoms)',
+    ivThrombolysis: '',
+    ivThrombolysisDateTime: '',
+    aspects: '',
+    pcAspects: '',
+    tici: '',
     location: '',
     notes: ''
   };
@@ -270,6 +275,42 @@ function renderMetadataForm(metadata) {
     </div>
 
     <div class="metadata-field">
+      <label for="ivThrombolysis">IV thrombolysis:</label>
+      <div class="metadata-control-group">
+        <select class="editable-field ivt-thrombolysis-select" id="ivThrombolysis">
+          <option value="" ${!metadata.ivThrombolysis ? 'selected' : ''}>Choose</option>
+          <option value="Yes" ${metadata.ivThrombolysis === 'Yes' ? 'selected' : ''}>Yes</option>
+          <option value="No" ${metadata.ivThrombolysis === 'No' ? 'selected' : ''}>No</option>
+        </select>
+        <input class="editable-field ivt-datetime-field" id="ivThrombolysisDateTime" type="datetime-local" aria-label="Date and time of IV thrombolysis" value="${escapeHTML(metadata.ivThrombolysisDateTime || '')}" ${metadata.ivThrombolysis === 'Yes' ? '' : 'hidden'}>
+      </div>
+    </div>
+
+    <div class="metadata-field">
+      <label for="aspects">ASPECTS:</label>
+      <select class="editable-field" id="aspects">
+        <option value="" ${metadata.aspects === '' || metadata.aspects == null ? 'selected' : ''}>Optional</option>
+        ${Array.from({ length: 10 }, (_, index) => index + 1).map(score => `<option value="${score}" ${String(metadata.aspects) === String(score) ? 'selected' : ''}>${score}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="metadata-field">
+      <label for="pcAspects">pc-ASPECTS:</label>
+      <select class="editable-field" id="pcAspects">
+        <option value="" ${metadata.pcAspects === '' || metadata.pcAspects == null ? 'selected' : ''}>Optional</option>
+        ${Array.from({ length: 10 }, (_, index) => index + 1).map(score => `<option value="${score}" ${String(metadata.pcAspects) === String(score) ? 'selected' : ''}>${score}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="metadata-field">
+      <label for="tici">TICI:</label>
+      <select class="editable-field" id="tici">
+        <option value="" ${!metadata.tici ? 'selected' : ''}>Choose</option>
+        ${['TICI 0', 'TICI 1', 'TICI 2a', 'TICI 2b', 'TICI 2b50', 'TICI 2b67', 'TICI 2c', 'TICI 3'].map(score => `<option value="${score}" ${metadata.tici === score ? 'selected' : ''}>${score}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="metadata-field">
       <label for="location">Location:</label>
       <input type="text" class="editable-field location-input" id="location" value="${escapeHTML(metadata.location || '')}" placeholder="Enter location">
     </div>
@@ -279,6 +320,16 @@ function renderMetadataForm(metadata) {
       <textarea class="editable-field notes-input" id="notes" placeholder="Enter notes">${escapeHTML(metadata.notes || '')}</textarea>
     </div>
   `;
+
+  const ivThrombolysisField = document.getElementById('ivThrombolysis');
+  const ivThrombolysisDateTimeField = document.getElementById('ivThrombolysisDateTime');
+  const updateIvThrombolysisDateTimeVisibility = () => {
+    const thrombolysisGiven = ivThrombolysisField.value === 'Yes';
+    ivThrombolysisDateTimeField.hidden = !thrombolysisGiven;
+    if (!thrombolysisGiven) ivThrombolysisDateTimeField.value = '';
+  };
+  ivThrombolysisField.addEventListener('change', updateIvThrombolysisDateTimeVisibility);
+  updateIvThrombolysisDateTimeVisibility();
 }
 
 /**
@@ -590,6 +641,11 @@ function finalizeAndSaveExam() {
     nihssScore: parseInt(document.getElementById('nihssScore').value) || 0,
     modifiedRankin: document.getElementById('modifiedRankin').value,
     interval: document.getElementById('interval').value,
+    ivThrombolysis: document.getElementById('ivThrombolysis').value,
+    ivThrombolysisDateTime: document.getElementById('ivThrombolysisDateTime').value,
+    aspects: document.getElementById('aspects').value,
+    pcAspects: document.getElementById('pcAspects').value,
+    tici: document.getElementById('tici').value,
     location: document.getElementById('location').value,
     notes: document.getElementById('notes').value
   };
