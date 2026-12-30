@@ -144,6 +144,10 @@ header {
    ======================================== */
 
 .clear-history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     padding: 0.75rem 1.5rem;
     background-color: #d32f2f;
     color: white;
@@ -444,6 +448,10 @@ header {
    ======================================== */
 
 .modal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     padding: 0.75rem 1.5rem;
     color: white;
     border: none;
@@ -451,6 +459,18 @@ header {
     cursor: pointer;
     font-size: 1rem;
     margin: 0 0.5rem;
+}
+
+.button-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
 }
 
 .modal-button-container {
@@ -476,7 +496,11 @@ header {
 }
 
 .modal-edit-btn {
-    background-color: #5a7fa8;
+    background-color: #6b7280;
+}
+
+.modal-edit-btn:hover {
+    background-color: #4b5563;
 }
 
 /* ========================================
@@ -1789,14 +1813,27 @@ label.popover-btn img {
 }
 
 .saved-scores-page .scores-table-action .view-exam-btn,
+.saved-scores-page .scores-table-action .edit-exam-btn,
 .saved-scores-page .scores-table-action .share-exam-btn {
     display: inline-flex;
     width: 5.5rem;
     min-height: 2.5rem;
     align-items: center;
     justify-content: center;
+    gap: 0.35rem;
     margin: 0;
     padding: 0.5rem 0.75rem;
+}
+
+.saved-scores-page .score-action-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .saved-scores-page .scores-table-actions {
@@ -1925,8 +1962,9 @@ label.popover-btn img {
     }
 
     .saved-scores-page .scores-table-action .view-exam-btn,
+    .saved-scores-page .scores-table-action .edit-exam-btn,
     .saved-scores-page .scores-table-action .share-exam-btn {
-        width: min(5.5rem, calc((100% - 0.5rem) / 2));
+        width: min(5.5rem, calc((100% - 1rem) / 3));
         min-height: 2.5rem;
         padding: 0.45rem 0.5rem;
     }
@@ -2178,6 +2216,15 @@ label.popover-btn img {
 .view-exam-btn:hover {
     background-color: #6b8fba;
     color: black;
+}
+
+.saved-scores-page .edit-exam-btn {
+    background-color: #6b7280;
+}
+
+.saved-scores-page .edit-exam-btn:hover {
+    background-color: #4b5563;
+    color: white;
 }
 
 /* ========================================
@@ -2488,6 +2535,10 @@ label.popover-btn img {
 }
 
 .share-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     padding: 0.6rem 1.25rem;
     background-color: #0066cc;
     color: white;
@@ -2501,14 +2552,6 @@ label.popover-btn img {
 
 .share-modal-btn:hover {
     background-color: #0052a3;
-}
-
-.share-modal-close-btn {
-    background-color: #999;
-}
-
-.share-modal-close-btn:hover {
-    background-color: #666;
 }
 
 /* ========================================
@@ -3746,6 +3789,38 @@ button[class],
 
 .exam-results-page .exam-complete-container {
     align-items: center;
+    gap: 0.75rem;
+}
+
+.exam-results-page #editBtn,
+.exam-results-page #saveBtn,
+.exam-results-page #deleteExamBtn {
+    box-sizing: border-box;
+    display: inline-flex;
+    width: 13.5rem;
+    min-height: 3.75rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.25;
+}
+
+.exam-results-page #editBtn,
+.exam-results-page #saveBtn,
+.exam-results-page #deleteExamBtn {
+    gap: 0.5rem;
+}
+
+.exam-results-page #editBtn {
+    background-color: #6b7280;
+}
+
+.exam-results-page #editBtn:hover:not(:disabled) {
+    background-color: #4b5563;
+    box-shadow: 0 0.5rem 1.5rem rgba(75, 85, 99, 0.3);
 }
 
 @media (max-width: 38rem) {

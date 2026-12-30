@@ -167,8 +167,14 @@
           <button class="exam-details-close-btn" type="button" aria-label="Close exam details">&times;</button>
           ${details}
           <div class="modal-button-container">
-            <button class="modal-button modal-edit-btn" type="button">Edit</button>
-            <button class="modal-button modal-delete-btn" type="button">Delete Exam</button>
+            <button class="modal-button modal-edit-btn" type="button">
+              <img class="button-icon" src="../icons/edit-icon.svg" alt="" aria-hidden="true">
+              <span>Edit</span>
+            </button>
+            <button class="modal-button modal-delete-btn" type="button">
+              <img class="button-icon" src="../icons/delete-icon.svg" alt="" aria-hidden="true">
+              <span>Delete Exam</span>
+            </button>
           </div>
         `;
 
@@ -199,6 +205,10 @@
           let history = JSON.parse(localStorage.getItem('examHistory')) || [];
           history = history.filter(exam => exam.examID !== examID);
           localStorage.setItem('examHistory', JSON.stringify(history));
+
+          const allMetadata = JSON.parse(localStorage.getItem('examMetadata')) || {};
+          delete allMetadata[examID];
+          localStorage.setItem('examMetadata', JSON.stringify(allMetadata));
           
           // Close modal and refresh display
           const modal = document.getElementById('exam-details-modal');
@@ -291,15 +301,18 @@
           </div>
           <div class="share-modal-text">${escapeHTML(text)}</div>
           <div class="share-modal-actions">
-            <button class="share-modal-btn share-copy-btn" type="button">Copy to Clipboard</button>
-            <button class="share-modal-btn share-download-btn" type="button">Download as Text</button>
-            <button class="share-modal-btn share-modal-close-btn" type="button">Close</button>
+            <button class="share-modal-btn share-copy-btn" type="button">
+              <img class="button-icon" src="../icons/copy-icon.svg" alt="" aria-hidden="true">
+              <span>Copy to Clipboard</span>
+            </button>
+            <button class="share-modal-btn share-download-btn" type="button">
+              <img class="button-icon" src="../icons/download-icon.svg" alt="" aria-hidden="true">
+              <span>Download as Text</span>
+            </button>
           </div>
         `;
 
-        content.querySelectorAll('.share-modal-close, .share-modal-close-btn').forEach((button) => {
-          button.addEventListener('click', () => modal.remove());
-        });
+        content.querySelector('.share-modal-close').addEventListener('click', () => modal.remove());
         content.querySelector('.share-copy-btn').addEventListener('click', () => copyShareText(examID));
         content.querySelector('.share-download-btn').addEventListener('click', () => downloadShareText(examID));
 
@@ -380,8 +393,18 @@
               <td class="scores-table-date" data-label="Date">${escapeHTML(formatDate(exam.completedAt))}</td>
               <td class="scores-table-action">
                 <div class="scores-table-actions">
-                  <button class="view-exam-btn" data-action="view" data-exam-id="${escapeHTML(exam.examID)}" type="button">Details</button>
-                  <button class="share-exam-btn" data-action="share" data-exam-id="${escapeHTML(exam.examID)}" type="button">Share</button>
+                  <button class="view-exam-btn" data-action="view" data-exam-id="${escapeHTML(exam.examID)}" type="button">
+                    <img class="score-action-icon" src="../icons/view-icon.svg" alt="" aria-hidden="true">
+                    <span>View</span>
+                  </button>
+                  <button class="view-exam-btn edit-exam-btn" data-action="edit" data-exam-id="${escapeHTML(exam.examID)}" type="button">
+                    <img class="score-action-icon" src="../icons/edit-icon.svg" alt="" aria-hidden="true">
+                    <span>Edit</span>
+                  </button>
+                  <button class="share-exam-btn" data-action="share" data-exam-id="${escapeHTML(exam.examID)}" type="button">
+                    <img class="score-action-icon" src="../icons/share-action-icon.svg" alt="" aria-hidden="true">
+                    <span>Share</span>
+                  </button>
                 </div>
               </td>
             </tr>
@@ -392,7 +415,10 @@
           </tbody>
         </table>
         <div class="clear-history-container">
-          <button class="clear-history-btn" data-action="clear-history" type="button">Clear All History</button>
+          <button class="clear-history-btn" data-action="clear-history" type="button">
+            <img class="button-icon" src="../icons/delete-icon.svg" alt="" aria-hidden="true">
+            <span>Clear All History</span>
+          </button>
         </div>
         `;
 
@@ -405,6 +431,8 @@
             clearAllHistory();
           } else if (button.dataset.action === 'view') {
             viewExamDetails(button.dataset.examId);
+          } else if (button.dataset.action === 'edit') {
+            editExam(button.dataset.examId);
           } else if (button.dataset.action === 'share') {
             shareExamFromList(button.dataset.examId);
           }

@@ -75,7 +75,7 @@ function initScoreResultsPage() {
   // Update button text if this is an update (editing existing exam)
   const saveBtn = document.getElementById('saveBtn');
   if (saveBtn && isEditingExam) {
-    saveBtn.textContent = 'Update Exam Details';
+    saveBtn.querySelector('.button-label').textContent = 'Update Exam Details';
   }
 }
 
@@ -620,6 +620,29 @@ function editExamResponses() {
   
   // Navigate to SPA-NIHSS to edit responses
   window.location.href = './Spanish-Pages/SPA-NIHSS.html';
+}
+
+/**
+ * Delete the current exam and its metadata.
+ */
+function deleteCurrentExam() {
+  if (!currentExamID || !confirm('Are you sure you want to delete this exam record?')) {
+    return;
+  }
+
+  try {
+    const examHistory = getExamHistory().filter(exam => exam.examID !== currentExamID);
+    localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(examHistory));
+
+    const allMetadata = JSON.parse(localStorage.getItem(EXAM_METADATA_KEY)) || {};
+    delete allMetadata[currentExamID];
+    localStorage.setItem(EXAM_METADATA_KEY, JSON.stringify(allMetadata));
+
+    window.location.href = './Saved-Scores.html';
+  } catch (e) {
+    console.error('Failed to delete exam:', e);
+    alert('Failed to delete exam');
+  }
 }
 
 /**

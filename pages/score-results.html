@@ -28,8 +28,18 @@
       </div>
 
       <div class="exam-complete-container">
-        <button class="complete-exam-btn" id="editBtn" onclick="editExamResponses()">Edit Responses</button>
-        <button class="complete-exam-btn" id="saveBtn" onclick="finalizeAndSaveExam()">Save Exam Details</button>
+        <button class="complete-exam-btn" id="editBtn" onclick="editExamResponses()">
+          <img class="button-icon" src="../icons/edit-icon.svg" alt="" aria-hidden="true">
+          <span>Edit Responses</span>
+        </button>
+        <button class="complete-exam-btn" id="saveBtn" onclick="finalizeAndSaveExam()">
+          <img class="button-icon" src="../icons/save-icon.svg" alt="" aria-hidden="true">
+          <span class="button-label">Save Exam Details</span>
+        </button>
+        <button class="modal-button modal-delete-btn" id="deleteExamBtn" onclick="deleteCurrentExam()">
+          <img class="button-icon" src="../icons/delete-icon.svg" alt="" aria-hidden="true">
+          <span>Delete Exam</span>
+        </button>
       </div>
     </div>
 
