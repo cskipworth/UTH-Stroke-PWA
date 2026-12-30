@@ -3727,7 +3727,7 @@ button[class],
 }
 
 .exam-results-page #lastKnownWell {
-    width: 8rem;
+    width: min(100%, 13rem);
     max-width: 100%;
 }
 

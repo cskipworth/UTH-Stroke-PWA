@@ -239,7 +239,7 @@ function renderMetadataForm(metadata) {
 
     <div class="metadata-field">
       <label for="lastKnownWell">Last Known Well:</label>
-      <input type="time" class="editable-field" id="lastKnownWell" value="${escapeHTML(metadata.lastKnownWell || '')}">
+      <input type="datetime-local" class="editable-field" id="lastKnownWell" value="${escapeHTML(metadata.lastKnownWell || '')}">
     </div>
 
     <div class="metadata-field">
