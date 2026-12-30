@@ -69,7 +69,7 @@ function initScoreResultsPage() {
   };
 
   renderMetadataForm(metadata);
-  renderAnswersTable(answers);
+  renderAnswersTable(answers, currentExam.examName);
   initializeFormValidation();
   
   // Update button text if this is an update (editing existing exam)
@@ -335,7 +335,7 @@ function renderMetadataForm(metadata) {
 /**
  * Render the exam answers table with exam column and proper ordering
  */
-function renderAnswersTable(answers) {
+function renderAnswersTable(answers, fallbackExamName = '') {
   const section = document.getElementById('exam-answers-table');
   
   if (!section) {
@@ -351,7 +351,7 @@ function renderAnswersTable(answers) {
   // Create ordered array of answers with question data
   const orderedAnswers = [];
   Object.entries(answers).forEach(([questionId, answer]) => {
-    const examName = getExamFromQuestionId(questionId);
+    const examName = getExamFromQuestionId(questionId, answer.exam || fallbackExamName);
     orderedAnswers.push({
       id: questionId,
       exam: examName,
@@ -438,7 +438,7 @@ function compareQuestionNumbers(numA, numB) {
 /**
  * Determine exam name from question ID using hardcoded mapping
  */
-function getExamFromQuestionId(questionId) {
+function getExamFromQuestionId(questionId, fallbackExamName = '') {
   const examMapping = {
     // NIHSS Questions
     'I1': 'SPA-NIHSS',
@@ -447,7 +447,7 @@ function getExamFromQuestionId(questionId) {
     '1a': 'SPA-NIHSS',
     '1b': 'SPA-NIHSS',
     '1c': 'SPA-NIHSS',
-    '2: ': 'SPA-NIHSS',
+    '2': 'SPA-NIHSS',
     '3': 'SPA-NIHSS',
     '4': 'SPA-NIHSS',
     '5': 'SPA-NIHSS',
@@ -480,7 +480,7 @@ function getExamFromQuestionId(questionId) {
     'Spanish-SQ9': 'SPA-SQ'
   };
   
-  return examMapping[questionId] || 'Unknown';
+  return examMapping[questionId] || fallbackExamName || 'Other';
 }
 
 /**
@@ -509,7 +509,7 @@ function getQuestionTitle(questionId, examName = '') {
     '1a': 'Level of Consciousness',
     '1b': 'Level of Consciousness Questions',
     '1c': 'Level of Consciousness Commands',
-    '2: ': 'Best Gaze',
+    '2': 'Best Gaze',
     '3': 'Visual',
     '4': 'Facial Palsy',
     '5': 'Motor: Left Arm',
@@ -558,7 +558,7 @@ function getMaxPoints(questionId) {
     '1a': 3,
     '1b': 3,
     '1c': 3,
-    '2: ': 2,
+    '2': 2,
     '3': 3,
     '4': 3,
     '5': 4,
