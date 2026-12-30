@@ -27,19 +27,34 @@
         <!-- Answers table will be populated here -->
       </div>
 
-      <div class="exam-complete-container">
+      <div class="exam-response-actions">
+        <p>Need to change an exam response?</p>
         <button class="complete-exam-btn" id="editBtn" onclick="editExamResponses()">
           <img class="button-icon" src="../icons/edit-icon.svg" alt="" aria-hidden="true">
-          <span>Edit Responses</span>
+          <span>Edit Exam Responses</span>
         </button>
-        <button class="complete-exam-btn" id="saveBtn" onclick="finalizeAndSaveExam()">
+      </div>
+
+      <div class="exam-complete-container">
+        <button class="complete-exam-btn" id="saveBtn" type="button" aria-label="Save exam details" title="Save exam details" onclick="openResultActionConfirmation('save')">
           <img class="button-icon" src="../icons/save-icon.svg" alt="" aria-hidden="true">
-          <span class="button-label">Save Exam Details</span>
+          <span>Save</span>
         </button>
-        <button class="modal-button modal-delete-btn" id="deleteExamBtn" onclick="deleteCurrentExam()">
+        <button class="modal-button modal-delete-btn" id="deleteExamBtn" type="button" aria-label="Delete exam" title="Delete exam" onclick="openResultActionConfirmation('delete')">
           <img class="button-icon" src="../icons/delete-icon.svg" alt="" aria-hidden="true">
-          <span>Delete Exam</span>
+          <span>Delete</span>
         </button>
+      </div>
+    </div>
+
+    <div class="results-action-modal" id="resultsActionModal" hidden onclick="if (event.target === this) closeResultActionConfirmation()">
+      <div class="results-action-dialog" role="dialog" aria-modal="true" aria-labelledby="resultsActionTitle" aria-describedby="resultsActionMessage">
+        <h2 id="resultsActionTitle"></h2>
+        <p id="resultsActionMessage"></p>
+        <div class="results-action-dialog-buttons">
+          <button class="results-action-cancel" id="cancelResultAction" type="button" onclick="closeResultActionConfirmation()">Cancel</button>
+          <button class="results-action-confirm" id="confirmResultAction" type="button" onclick="confirmResultAction()"></button>
+        </div>
       </div>
     </div>
 

@@ -377,7 +377,7 @@
           <thead>
             <tr>
               <th>Exam</th>
-              <th>Score</th>
+              <th>NIHSS Score</th>
               <th>Date</th>
               <th>Action</th>
             </tr>
@@ -389,7 +389,7 @@
           html += `
             <tr>
               <td class="scores-table-exam-name" data-label="Exam">${escapeHTML(formatExamName(exam.examName))}</td>
-              <td class="scores-table-score" data-label="Score">${escapeHTML(exam.totalScore)}</td>
+              <td class="scores-table-score" data-label="NIHSS Score">${escapeHTML(exam.totalScore)}</td>
               <td class="scores-table-date" data-label="Date">${escapeHTML(formatDate(exam.completedAt))}</td>
               <td class="scores-table-action">
                 <div class="scores-table-actions">

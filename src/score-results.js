@@ -71,6 +71,9 @@ function initScoreResultsPage() {
   renderMetadataForm(metadata);
   renderAnswersTable(answers, currentExam.examName);
   initializeFormValidation();
+  syncActionDockVisibility();
+  window.addEventListener('scroll', syncActionDockVisibility, { passive: true });
+  window.addEventListener('resize', syncActionDockVisibility, { passive: true });
   
   // Update button text if this is an update (editing existing exam)
   const saveBtn = document.getElementById('saveBtn');
@@ -623,10 +626,68 @@ function editExamResponses() {
 }
 
 /**
+ * Show a confirmation prompt before saving or deleting an exam.
+ */
+function openResultActionConfirmation(action) {
+  const modal = document.getElementById('resultsActionModal');
+  const title = document.getElementById('resultsActionTitle');
+  const message = document.getElementById('resultsActionMessage');
+  const confirmButton = document.getElementById('confirmResultAction');
+  if (!modal || !title || !message || !confirmButton) return;
+
+  const isDelete = action === 'delete';
+  modal.dataset.action = isDelete ? 'delete' : 'save';
+  title.textContent = isDelete ? 'Delete this exam?' : 'Save exam details?';
+  message.textContent = isDelete
+    ? 'This exam record and its saved details will be permanently deleted.'
+    : 'Save the current exam details and return to Saved Scores?';
+  confirmButton.textContent = isDelete ? 'Delete Exam' : 'Save Details';
+  confirmButton.classList.toggle('is-delete', isDelete);
+  modal.hidden = false;
+  confirmButton.focus();
+}
+
+/** Execute the action selected in the confirmation popup. */
+function confirmResultAction() {
+  const action = document.getElementById('resultsActionModal')?.dataset.action;
+  closeResultActionConfirmation();
+  if (action === 'save') finalizeAndSaveExam();
+  if (action === 'delete') deleteCurrentExam();
+}
+
+/** Close the confirmation popup and return focus to the icon that opened it. */
+function closeResultActionConfirmation() {
+  const modal = document.getElementById('resultsActionModal');
+  if (!modal) return;
+
+  const openerId = modal.dataset.action === 'delete' ? 'deleteExamBtn' : 'saveBtn';
+  modal.hidden = true;
+  document.getElementById(openerId)?.focus();
+}
+
+/** Hide the fixed action dock whenever it would cover a metadata control. */
+function syncActionDockVisibility() {
+  const dock = document.querySelector('.exam-results-page .exam-complete-container');
+  const form = document.getElementById('exam-metadata');
+  if (!dock || !form) return;
+
+  const dockRect = dock.getBoundingClientRect();
+  const coversInput = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea')].some((field) => {
+    if (field.disabled || field.closest('[hidden]') || field.getClientRects().length === 0) return false;
+    const fieldRect = field.getBoundingClientRect();
+    return fieldRect.right > dockRect.left && fieldRect.left < dockRect.right
+      && fieldRect.bottom > dockRect.top && fieldRect.top < dockRect.bottom;
+  });
+
+  dock.classList.toggle('is-obscuring-field', coversInput);
+  dock.inert = coversInput;
+}
+
+/**
  * Delete the current exam and its metadata.
  */
 function deleteCurrentExam() {
-  if (!currentExamID || !confirm('Are you sure you want to delete this exam record?')) {
+  if (!currentExamID) {
     return;
   }
 
@@ -735,4 +796,8 @@ function initializeFormValidation() {
 }
 
 // Initialize the page when DOM is ready
+document.addEventListener('keydown', (event) => {
+  const modal = document.getElementById('resultsActionModal');
+  if (event.key === 'Escape' && modal && !modal.hidden) closeResultActionConfirmation();
+});
 document.addEventListener('DOMContentLoaded', initScoreResultsPage);
